@@ -363,97 +363,6 @@
             .hero-inner { opacity: 1; }
         }
 
-        /* ===== Cinematic Hero: 3D-Skin + Trailer-Effekte ===== */
-        .hero > .container { width: 100%; max-width: 1360px; }
-        .hero-inner { z-index: 3; }
-        .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
-        @media (min-width: 1101px) { .hero-inner { grid-template-columns: 1.1fr .8fr .95fr; gap: 28px; } }
-        .hero-inner.no-char { grid-template-columns: 1.15fr .85fr; }
-
-        .hero-fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-        .hero-fx.top { z-index: 4; }
-        .hero-fx .rays { position: absolute; inset: -30% -10% 20% 20%; transform-origin: 78% 0;
-            background: repeating-conic-gradient(from 195deg at 78% -8%, transparent 0 3deg, rgba(255,200,87,.12) 4deg 5.2deg, transparent 6.4deg 11deg);
-            mix-blend-mode: screen; opacity: .7; filter: blur(5px);
-            -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 78%); mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
-            animation: raysSway 14s ease-in-out infinite alternate; }
-        @keyframes raysSway { from { transform: rotate(-3deg); opacity: .5; } to { transform: rotate(3deg); opacity: .85; } }
-        .hero-fx .fog { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; filter: blur(20px);
-            background: radial-gradient(40% 60% at 25% 70%, rgba(255,160,90,.15), transparent 70%), radial-gradient(35% 55% at 70% 80%, rgba(79,209,197,.11), transparent 70%);
-            animation: fogDrift 22s ease-in-out infinite alternate; }
-        .hero-fx .fog.f2 { bottom: -20%; height: 45%; opacity: .8; animation-duration: 30s; animation-direction: alternate-reverse; }
-        @keyframes fogDrift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
-        .hero-fx .vignette { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%); }
-        .hero-fx .grain { position: absolute; inset: -50%; opacity: .09; mix-blend-mode: overlay; animation: grain 1s steps(6) infinite;
-            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
-        @keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-4%,3%); } 40% { transform: translate(3%,-4%); } 60% { transform: translate(-3%,-2%); } 80% { transform: translate(4%,4%); } 100% { transform: translate(0,0); } }
-        .bokeh i { position: absolute; bottom: -8%; border-radius: 50%; opacity: 0; filter: blur(2px);
-            background: radial-gradient(circle, rgba(255,200,87,.6), rgba(255,122,46,.14) 60%, transparent 70%); animation: bokeh linear infinite; }
-        @keyframes bokeh { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: var(--o, .4); } 100% { opacity: 0; transform: translateY(-70vh) scale(1.4); } }
-        .cine { position: absolute; left: 0; right: 0; height: 12vh; background: #000; z-index: 6; pointer-events: none; animation: barOut 1.5s cubic-bezier(.7,0,.2,1) 1.4s forwards; }
-        .cine.t { top: 0; } .cine.b { bottom: 0; }
-        @keyframes barOut { to { height: 0; } }
-        .shots { animation: kenburns 26s ease-in-out infinite alternate; }
-        @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.13) translate(-1.2%, -1%); } }
-
-        /* --- 3D-Charakter --- */
-        .hero-char-wrap { --u: 17px; --u: clamp(9px, calc((100svh - 200px) / 36), 21px);
-            position: relative; align-self: end; height: calc(var(--u) * 32); min-width: calc(var(--u) * 14); margin-bottom: -50px;
-            transform: translate3d(0, calc(var(--sy, 0) * .14px), 0); }
-        .hero-char { position: absolute; inset: 0; animation: charIn 2.2s cubic-bezier(.2,.8,.2,1) .4s both; }
-        @keyframes charIn { from { opacity: 0; transform: translateY(70px) scale(1.18); filter: blur(16px); } to { opacity: 1; transform: none; filter: blur(0px); } }
-        .char-aura { position: absolute; inset: -15% -50% -8%; background: radial-gradient(closest-side, rgba(255,122,46,.30), rgba(255,122,46,.08) 55%, transparent 72%); animation: aura 4s ease-in-out infinite alternate; }
-        @keyframes aura { from { opacity: .6; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
-        .char-ground { position: absolute; left: -35%; right: -35%; bottom: calc(var(--u) * -2.4); height: calc(var(--u) * 4.8); border-radius: 50%;
-            background: radial-gradient(closest-side, rgba(0,0,0,.7), rgba(0,0,0,.25) 55%, transparent 72%); }
-        .char-ground::before { content: ""; position: absolute; inset: 22% 8%; border-radius: 50%; border: 1px solid rgba(255,200,87,.4);
-            box-shadow: 0 0 40px rgba(255,122,46,.35), inset 0 0 30px rgba(255,122,46,.25); animation: ring 3s ease-in-out infinite alternate; }
-        @keyframes ring { from { opacity: .5; transform: scale(.92); } to { opacity: 1; transform: scale(1.04); } }
-        .scene { position: absolute; inset: 0; perspective: calc(var(--u) * 110); perspective-origin: 50% 35%;
-            filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)) drop-shadow(0 0 36px rgba(255,122,46,.2)); }
-        .tilt, .sway { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 60%; }
-        .tilt { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease-out; }
-        .sway { animation: sway 9s ease-in-out infinite alternate; }
-        @keyframes sway { from { transform: rotateY(-26deg); } to { transform: rotateY(26deg); } }
-        .rig-host { position: absolute; left: 50%; top: calc(var(--u) * 14); width: 0; height: 0; transform-style: preserve-3d; }
-        .p3 { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
-        .face { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-            background-image: var(--skin); background-repeat: no-repeat; image-rendering: pixelated; }
-        .f-top { filter: brightness(1.2); } .f-front { filter: brightness(1); } .f-left { filter: brightness(1.05); }
-        .f-right { filter: brightness(.72); } .f-back { filter: brightness(.55); } .f-bottom { filter: brightness(.45); }
-        .a-bob { animation: bob 3s ease-in-out infinite; }
-        @keyframes bob { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0, calc(var(--u) * -.35), 0); } }
-        .a-head { animation: headlook 7s ease-in-out infinite; }
-        @keyframes headlook { 0%, 100% { transform: rotateY(-16deg) rotateX(2deg); } 50% { transform: rotateY(14deg) rotateX(-3deg); } }
-        .a-swing { animation: swing 3.5s ease-in-out infinite; }
-        @keyframes swing { 0%, 100% { transform: rotateX(8deg); } 50% { transform: rotateX(-8deg); } }
-        .a-legr { animation: swing 3.5s ease-in-out infinite reverse; }
-        .a-legl { animation: swing 3.5s ease-in-out infinite; }
-        .a-wave { animation: wave 7s ease-in-out infinite; }
-        @keyframes wave {
-            0%, 100% { transform: rotateZ(calc(var(--dir, 1) * 4deg)); }
-            8%  { transform: rotateZ(calc(var(--dir, 1) * 150deg)); }
-            16% { transform: rotateZ(calc(var(--dir, 1) * 172deg)); }
-            24% { transform: rotateZ(calc(var(--dir, 1) * 140deg)); }
-            32% { transform: rotateZ(calc(var(--dir, 1) * 172deg)); }
-            40% { transform: rotateZ(calc(var(--dir, 1) * 140deg)); }
-            48% { transform: rotateZ(calc(var(--dir, 1) * 172deg)); }
-            56% { transform: rotateZ(calc(var(--dir, 1) * 140deg)); }
-            64% { transform: rotateZ(calc(var(--dir, 1) * 172deg)); }
-            72% { transform: rotateZ(calc(var(--dir, 1) * 150deg)); }
-            85% { transform: rotateZ(calc(var(--dir, 1) * 150deg)); }
-            96% { transform: rotateZ(calc(var(--dir, 1) * 4deg)); }
-        }
-        .hero-char-wrap.paused * { animation-play-state: paused !important; }
-        @media (max-width: 1100px) {
-            .hero-char-wrap { position: absolute; right: -4%; bottom: 0; margin: 0; opacity: .38; pointer-events: none; --u: 11px; --u: clamp(7px, calc((100svh - 260px) / 46), 13px); z-index: 1; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .cine { display: none; }
-            .hero-bg, .hero-inner, body::after, .hero-char-wrap { transform: none; }
-            .a-wave { transform: rotateZ(calc(var(--dir, 1) * 150deg)); }
-        }
-
         /* Admin */
         dialog.admin, dialog.legal { margin: auto; padding: 0; overflow: hidden; display: none; flex-direction: column; background: var(--surface-solid); color: var(--text); border: 1px solid var(--line-strong); border-radius: 20px; box-shadow: 0 40px 120px rgba(0,0,0,.7); }
         dialog.admin { width: min(980px, 96vw); height: min(86vh, 800px); }
@@ -573,7 +482,6 @@
         <!-- Hero -->
         <div class="hero">
             <div class="hero-bg" aria-hidden="true"><div class="shots" id="hero-shots"></div></div>
-            <div class="hero-fx" aria-hidden="true"><div class="rays"></div><div class="fog"></div><div class="fog f2"></div></div>
             <div class="container">
                 <div class="hero-inner">
                     <div class="hero-content">
@@ -586,14 +494,6 @@
                         <div class="hero-actions">
                             <a href="#explore" class="btn btn-primary" data-en="Explore Possibilities" data-de="Möglichkeiten entdecken">Explore Possibilities</a>
                             <a href="https://discord.com/invite/8ZeQGhSGq6" class="btn btn-ghost" target="_blank" rel="noopener" data-en="Join Discord" data-de="Discord beitreten">Join Discord</a>
-                        </div>
-                    </div>
-
-                    <div class="hero-char-wrap" id="hero-char" aria-hidden="true">
-                        <div class="hero-char">
-                            <div class="char-aura"></div>
-                            <div class="char-ground"></div>
-                            <div class="scene"><div class="tilt"><div class="sway"><div class="rig-host" id="char-rig"></div></div></div></div>
                         </div>
                     </div>
 
@@ -621,8 +521,6 @@
                     </div>
                 </div>
             </div>
-            <div class="hero-fx top" aria-hidden="true"><div class="bokeh" id="bokeh"></div><div class="vignette"></div><div class="grain"></div></div>
-            <div class="cine t" aria-hidden="true"></div><div class="cine b" aria-hidden="true"></div>
             <div class="scroll-hint" aria-hidden="true"></div>
         </div>
 
@@ -914,14 +812,6 @@
       "assets/videos/arcarde.mp4"
       // , "assets/videos/lobby.mp4"
     ];
-    </script>
-
-    <!-- 3D-SKIN IM HERO (winkender Charakter)
-         src:  Pfad zur Skin-Datei (64x64 PNG), z. B. "assets/skin.png"; false = Charakter aus
-         slim: 'auto' (erkennt Alex/Steve selbst), true (Alex, 3px Arme) oder false (Steve, 4px Arme)
-         wave: 'right' (winkt mit dem rechten Arm des Skins) oder 'left' -->
-    <script>
-    window.MEJT_SKIN = { src: "assets/skin.png", slim: "auto", wave: "right" };
     </script>
 
     <!-- EXPLORE: Gamemodes & Worlds (unverändert aus deiner Seite) -->
@@ -1511,139 +1401,6 @@
             if (first.length === 1 && first[0].tagName === 'VIDEO') first[0].loop = true;
             show(0);
             if (first.length > 1 && !reduceMotion) schedule();
-        })();
-
-        /* ======================= 9. 3D-SKIN (winkt im Hero) + Trailer-Bokeh ======================= */
-        (function () {
-            const hero = document.querySelector('.hero');
-            const wrap = document.getElementById('hero-char');
-            const host = document.getElementById('char-rig');
-
-            // Bokeh-Lichtpunkte (Tiefenunschärfe wie im Trailer)
-            const bk = document.getElementById('bokeh');
-            if (bk && !reduceMotion) {
-                for (let i = 0; i < 14; i++) {
-                    const s = 14 + Math.random() * 46;
-                    const el = document.createElement('i');
-                    el.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;--o:${(.18 + Math.random() * .35).toFixed(2)};animation-duration:${(9 + Math.random() * 12).toFixed(1)}s;animation-delay:${(-Math.random() * 18).toFixed(1)}s`;
-                    bk.appendChild(el);
-                }
-            }
-            if (!wrap || !host || !hero) return;
-
-            const cfg = Object.assign({ src: 'assets/skin.png', slim: 'auto', wave: 'right' }, window.MEJT_SKIN || {});
-            const dropChar = () => { wrap.remove(); const hi = document.querySelector('.hero-inner'); if (hi) hi.classList.add('no-char'); };
-            if (!cfg.src) { dropChar(); return; }
-
-            const U = n => `calc(var(--u)*${+n.toFixed(4)})`;
-
-            // Eine Box (Quader) aus sechs Flächen der Skin-Textur
-            function box(u, v, w, h, d, inflate) {
-                const W = w + inflate, H = h + inflate, D = d + inflate;
-                const defs = [
-                    ['front',  u + d,             v + d, w, h, W, H, `translateZ(${U(D / 2)})`],
-                    ['back',   u + d + w + d,     v + d, w, h, W, H, `rotateY(180deg) translateZ(${U(D / 2)})`],
-                    ['right',  u,                 v + d, d, h, D, H, `rotateY(-90deg) translateZ(${U(W / 2)})`],
-                    ['left',   u + d + w,         v + d, d, h, D, H, `rotateY(90deg) translateZ(${U(W / 2)})`],
-                    ['top',    u + d,             v,     w, d, W, D, `rotateX(90deg) translateZ(${U(H / 2)})`],
-                    ['bottom', u + d + w,         v,     w, d, W, D, `rotateX(-90deg) translateZ(${U(H / 2)})`]
-                ];
-                const g = document.createElement('div');
-                g.className = 'p3';
-                defs.forEach(([name, tu, tv, tw, th, fw, fh, tf]) => {
-                    const sx = fw / tw, sy = fh / th;
-                    const f = document.createElement('div');
-                    f.className = 'face f-' + name;
-                    f.style.cssText =
-                        `width:${U(fw)};height:${U(fh)};margin-left:${U(-fw / 2)};margin-top:${U(-fh / 2)};` +
-                        `background-size:${U(64 * sx)} ${U(64 * sy)};background-position:${U(-tu * sx)} ${U(-tv * sy)};transform:${tf}`;
-                    g.appendChild(f);
-                });
-                return g;
-            }
-            // Körperteil = Basisschicht + Overlay-Schicht (Hut, Jacke, Ärmel ...)
-            function part(base, over, inflate) {
-                const p = document.createElement('div');
-                p.className = 'p3';
-                p.appendChild(box(base[0], base[1], base[2], base[3], base[4], 0));
-                if (over) p.appendChild(box(over[0], over[1], base[2], base[3], base[4], inflate));
-                return p;
-            }
-            const place = (x, y, ...kids) => {
-                const e = document.createElement('div');
-                e.className = 'p3';
-                e.style.transform = `translate3d(${U(x)},${U(y)},0)`;
-                kids.forEach(k => e.appendChild(k));
-                return e;
-            };
-            // Gelenk: root sitzt an der Drehachse, hold bekommt die Animation
-            const joint = (x, y, cls, dir) => {
-                const root = place(x, y), hold = document.createElement('div');
-                hold.className = 'p3 ' + cls;
-                if (dir) hold.style.setProperty('--dir', dir);
-                root.appendChild(hold);
-                return { root, hold };
-            };
-
-            function build(slim, modern) {
-                const aw = slim ? 3 : 4, ax = 4 + aw / 2;
-                wrap.style.setProperty('--skin', `url("${cfg.src}")`);
-                const rightWaves = cfg.wave !== 'left';
-
-                const bob = document.createElement('div');
-                bob.className = 'p3 a-bob';
-                bob.appendChild(place(0, 0, part([16, 16, 8, 12, 4], [16, 32], .5)));
-
-                const head = joint(0, -6, 'a-head');
-                head.hold.appendChild(place(0, -4, part([0, 0, 8, 8, 8], [32, 0], 1)));
-                bob.appendChild(head.root);
-
-                const armR = joint(-ax, -6, rightWaves ? 'a-wave' : 'a-swing', 1);
-                armR.hold.appendChild(place(0, 6, part([40, 16, aw, 12, 4], [40, 32], .5)));
-                const armLUv = modern ? part([32, 48, aw, 12, 4], [48, 48], .5) : part([40, 16, aw, 12, 4], null, 0);
-                const armL = joint(ax, -6, rightWaves ? 'a-swing' : 'a-wave', -1);
-                armL.hold.appendChild(place(0, 6, armLUv));
-                bob.appendChild(armR.root); bob.appendChild(armL.root);
-
-                const legR = joint(-2, 6, 'a-legr');
-                legR.hold.appendChild(place(0, 6, part([0, 16, 4, 12, 4], [0, 32], .5)));
-                const legL = joint(2, 6, 'a-legl');
-                legL.hold.appendChild(place(0, 6, modern ? part([16, 48, 4, 12, 4], [0, 48], .5) : part([0, 16, 4, 12, 4], null, 0)));
-
-                host.append(bob, legR.root, legL.root);
-            }
-
-            const img = new Image();
-            img.onerror = dropChar;
-            img.onload = () => {
-                let slim = cfg.slim === true;
-                if (cfg.slim === 'auto') {
-                    try {   // Alex-Skins haben in der letzten Arm-Pixelspalte nur transparente Pixel
-                        const c = document.createElement('canvas'); c.width = c.height = 64;
-                        const x = c.getContext('2d'); x.drawImage(img, 0, 0);
-                        const d = x.getImageData(55, 20, 1, 12).data;
-                        slim = ![...d].filter((_, i) => i % 4 === 3).some(a => a > 0);
-                    } catch (e) { slim = false; }
-                }
-                build(slim, img.naturalHeight >= 64);
-            };
-            img.src = cfg.src;
-
-            // Maus bewegt die Kamera um den Charakter
-            if (canHover && !reduceMotion) {
-                const tilt = wrap.querySelector('.tilt');
-                hero.addEventListener('pointermove', e => {
-                    const r = hero.getBoundingClientRect();
-                    const nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
-                    tilt.style.setProperty('--ry', (nx * 34).toFixed(1) + 'deg');
-                    tilt.style.setProperty('--rx', (-ny * 14).toFixed(1) + 'deg');
-                });
-                hero.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
-            }
-            // Animation pausieren, wenn der Hero nicht sichtbar ist
-            if ('IntersectionObserver' in window) {
-                new IntersectionObserver(([en]) => wrap.classList.toggle('paused', !en.isIntersecting)).observe(hero);
-            }
         })();
 
         /* ======================= 10. FIREBASE + ADMIN PANEL ======================= */
