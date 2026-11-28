@@ -1,1 +1,2142 @@
-s
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEJT | Official Minecraft Server & Gaming Community</title>
+    <meta name="description" content="Join MEJT - The ultimate Minecraft community server. IP: mejt.bunix.de. Get whitelisted via Discord or Signal!">
+    <meta name="keywords" content="MEJT, Minecraft Server, Bedwars, MEJT Minecraft, Minecraft VIP, mejt.bunix.de">
+    <meta name="author" content="MEJT Server Team">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#070a14">
+    <link rel="icon" href="assets/mascot.png">
+
+    <meta property="og:title" content="MEJT - 26.3 Minecraft Server">
+    <meta property="og:description" content="Join MEJT! IP: mejt.bunix.de. Whitelist via Discord & Signal available.">
+    <meta property="og:image" content="assets/lobby/hero.jpg">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #070a14;
+            --bg-2: #0a0f1d;
+            --surface: rgba(18, 22, 36, 0.72);
+            --surface-solid: #0f1424;
+            --line: rgba(255, 255, 255, 0.08);
+            --line-strong: rgba(255, 255, 255, 0.16);
+            --accent: #ff7a2e;
+            --accent-2: #e0482b;
+            --blue: #4fd1c5;
+            --yellow: #ffc857;
+            --green: #34d399;
+            --orange: #f47a2a;
+            --indigo: #7c5cf0;
+            --lime: #7bc043;
+            --signal: #3a76f0;
+            --text: #f1f5f9;
+            --muted: #9aa7bb;
+            --radius: 18px;
+            --maxw: 1200px;
+            --font-display: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+        body {
+            background: var(--bg); color: var(--text);
+            font-family: 'Outfit', system-ui, sans-serif; line-height: 1.6;
+            overflow-x: hidden; -webkit-font-smoothing: antialiased;
+        }
+        body::before {
+            content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background:
+                radial-gradient(900px 500px at 10% -10%, rgba(255,122,46,.10), transparent 60%),
+                radial-gradient(800px 500px at 100% 20%, rgba(79,209,197,.07), transparent 60%);
+        }
+        #particle-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: .45; }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+        .container { position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+        main, footer { position: relative; z-index: 1; }
+
+        #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100; background: linear-gradient(90deg, var(--accent), var(--blue)); }
+
+        /* ---------- Header ---------- */
+        .site-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+            background: transparent; border-bottom: 1px solid transparent;
+            transition: background .3s, border-color .3s, backdrop-filter .3s;
+        }
+        .site-header.scrolled { background: rgba(7,10,20,.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom-color: var(--line); }
+        .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+        .header-left { display: flex; align-items: center; gap: 14px; }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line-strong); transition: transform .4s, box-shadow .3s; }
+        .brand:hover .logo-img { transform: scale(1.06); box-shadow: 0 0 18px rgba(255,122,46,.4); }
+        .brand-title { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; letter-spacing: 3px; }
+        .brand-title span:nth-child(1) { color: var(--orange); }
+        .brand-title span:nth-child(2) { color: var(--indigo); }
+        .brand-title span:nth-child(3) { color: var(--yellow); }
+        .brand-title span:nth-child(4) { color: var(--lime); }
+
+        nav { display: flex; align-items: center; gap: 4px; }
+        nav a.nav-link { position: relative; color: #cdd6e4; text-decoration: none; font-weight: 500; font-size: .93rem; padding: 8px 14px; border-radius: 8px; transition: color .2s, background .2s; }
+        nav a.nav-link:hover { color: #fff; background: rgba(255,255,255,.06); }
+        nav a.nav-link::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--blue)); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+        nav a.nav-link:hover::after, nav a.nav-link.active::after { transform: scaleX(1); }
+        nav a.nav-link.active { color: #fff; }
+        nav .btn { margin-left: 8px; }
+
+        .btn {
+            position: relative; overflow: hidden; isolation: isolate;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            font-family: inherit; font-weight: 600; font-size: .95rem; padding: 13px 26px; border-radius: 12px;
+            text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn:active { transform: scale(.98); }
+        .btn::after { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; z-index: -1; background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent); transform: skewX(-20deg); transition: left .6s; }
+        .btn:hover::after { left: 130%; }
+        .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 8px 24px rgba(255,122,46,.28); }
+        .btn-primary:hover { box-shadow: 0 12px 32px rgba(255,122,46,.4); }
+        .btn-ghost { background: rgba(255,255,255,.05); color: var(--text); border-color: var(--line-strong); backdrop-filter: blur(6px); }
+        .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: var(--blue); }
+        .btn-discord { background: #5865F2; color: #fff; box-shadow: 0 6px 18px rgba(88,101,242,.28); }
+        .btn-discord:hover { background: #4752C4; }
+        .btn-signal { background: var(--signal); color: #fff; box-shadow: 0 6px 18px rgba(58,118,240,.28); }
+        .btn-signal:hover { background: #2b5ec4; }
+        .btn-sm { padding: 9px 16px; font-size: .88rem; border-radius: 10px; }
+        .btn-block { width: 100%; }
+        .btn-lang { background: transparent; border: 1px solid var(--line-strong); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; font: 600 .82rem 'Outfit', sans-serif; transition: border-color .2s, background .2s; margin-left: 6px; }
+        .btn-lang:hover { border-color: var(--accent); background: rgba(255,122,46,.1); }
+        .menu-toggle { display: none; background: rgba(255,255,255,.05); border: 1px solid var(--line-strong); color: var(--text); width: 42px; height: 42px; border-radius: 10px; font-size: 1.2rem; cursor: pointer; }
+
+        .gear-btn { position: relative; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; display: grid; place-items: center; background: rgba(255,255,255,.04); border: 1px solid var(--line-strong); color: var(--muted); transition: color .2s, border-color .2s, background .2s; }
+        .gear-btn svg { width: 20px; height: 20px; transition: transform .6s cubic-bezier(.2,1.2,.4,1); }
+        .gear-btn:hover { color: #fff; border-color: var(--accent); background: rgba(255,122,46,.12); }
+        .gear-btn:hover svg { transform: rotate(90deg); }
+        .gear-btn.on::after { content: ""; position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+        /* ---------- Hero ---------- */
+        .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 90px; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; z-index: 0; background: #0b1020; }
+        .shots { position: absolute; inset: 0; overflow: hidden; }
+        .shots img, .shots video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; transform: scale(1.04); }
+        .shots img.on, .shots video.on { opacity: 1; }
+        .hero-bg::after {
+            content: ""; position: absolute; inset: 0; pointer-events: none;
+            background:
+                linear-gradient(90deg, rgba(7,10,20,.92) 0%, rgba(7,10,20,.62) 48%, rgba(7,10,20,.45) 100%),
+                linear-gradient(180deg, rgba(7,10,20,.55) 0%, transparent 25%, transparent 60%, var(--bg) 100%);
+        }
+        .hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; width: 100%; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--yellow); background: rgba(255,200,87,.09); border: 1px solid rgba(255,200,87,.3); padding: 6px 14px; border-radius: 999px; margin-bottom: 24px; backdrop-filter: blur(6px); }
+        .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulseDot 2s ease-in-out infinite; }
+        @keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(52,211,153,.6); } 50% { box-shadow: 0 0 0 7px rgba(52,211,153,0); } }
+        .hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.4rem, 5.6vw, 4.3rem); line-height: 1.06; text-transform: uppercase; margin-bottom: 22px; letter-spacing: -.5px; }
+        .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--yellow) 60%, var(--blue)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p.lead { color: #c4cedd; font-size: 1.15rem; max-width: 540px; margin-bottom: 34px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+        .join-card { position: relative; background: rgba(12,16,28,.62); border: 1px solid var(--line-strong); border-radius: 24px; padding: 30px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 60px rgba(255,122,46,.10); }
+        .join-card .mascot { position: absolute; top: -58px; right: 18px; width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(0 10px 20px rgba(0,0,0,.55)); animation: mascotFloat 5s ease-in-out infinite; }
+        @keyframes mascotFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
+        .join-card h3 { font-family: var(--font-display); font-size: 1rem; letter-spacing: 1.5px; margin-bottom: 4px; }
+        .join-card .sub { color: var(--muted); font-size: .92rem; margin-bottom: 16px; }
+        .ip-box { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; position: relative; overflow: hidden; background: rgba(0,0,0,.5); border: 1px solid var(--line-strong); border-radius: 14px; padding: 15px 18px; cursor: pointer; color: inherit; font-family: inherit; transition: border-color .2s, box-shadow .2s, transform .2s; }
+        .ip-box:hover { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,122,46,.12); }
+        .ip-box:active { transform: scale(.98); }
+        .ip-box.copied { border-color: var(--green); box-shadow: 0 0 0 4px rgba(52,211,153,.15); }
+        .ip-box.copied .ip-copy { color: var(--green); }
+        .ip-text { font-family: var(--font-display); font-weight: 700; color: var(--yellow); font-size: 1.2rem; letter-spacing: .5px; }
+        .ip-copy { color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: 1.2px; }
+        .join-divider { height: 1px; background: var(--line); margin: 22px 0 18px; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .btn-row .btn { flex: 1; }
+        .join-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+        .chip { font-size: .74rem; font-weight: 600; letter-spacing: .4px; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: #cdd6e4; }
+
+        .scroll-hint { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 2; width: 26px; height: 42px; border: 2px solid rgba(255,255,255,.3); border-radius: 14px; }
+        .scroll-hint::after { content: ""; position: absolute; top: 7px; left: 50%; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: wheel 1.8s infinite; }
+        @keyframes wheel { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(14px); } }
+
+        /* ---------- Stats ---------- */
+        .stats { position: relative; z-index: 2; margin-top: -48px; margin-bottom: 110px; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; backdrop-filter: blur(14px); overflow: hidden; }
+        .stat { padding: 26px 22px; text-align: center; border-right: 1px solid var(--line); }
+        .stat:last-child { border-right: none; }
+        .stat b { display: block; font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; background: linear-gradient(135deg, var(--accent), var(--yellow)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat span { color: var(--muted); font-size: .88rem; }
+
+        /* ---------- Sections ---------- */
+        section { padding: 10px 0 110px; }
+        .section-head { text-align: center; max-width: 660px; margin: 0 auto 52px; }
+        .section-kicker { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; margin-bottom: 12px; }
+        .section-kicker::before, .section-kicker::after { content: ""; width: 38px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent)); }
+        .section-kicker::after { transform: scaleX(-1); }
+        .section-title { position: relative; padding-bottom: 16px; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 3.8vw, 2.6rem); text-transform: uppercase; margin-bottom: 10px; line-height: 1.15; }
+        .section-title::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 0; height: 3px; border-radius: 3px; transform: translateX(-50%); background: linear-gradient(90deg, var(--accent), var(--blue)); transition: width .8s ease .3s; }
+        .section-head.in .section-title::after { width: 70px; }
+        .section-subtitle { color: var(--muted); font-size: 1.04rem; }
+
+        .panel { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; backdrop-filter: blur(10px); }
+
+        /* Steps */
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+        .step { position: relative; counter-increment: step; padding: 34px 28px 30px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: transform .25s, border-color .25s; }
+        .step:hover { transform: translateY(-4px); border-color: rgba(255,122,46,.4); }
+        .step::before { content: "0" counter(step); position: absolute; top: 18px; right: 22px; font-family: var(--font-display); font-weight: 800; font-size: 2.6rem; color: rgba(255,255,255,.06); }
+        .step .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 18px; background: rgba(255,122,46,.12); border: 1px solid rgba(255,122,46,.3); }
+        .step h3 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 8px; }
+        .step p { color: var(--muted); font-size: .96rem; }
+
+        /* Videos */
+        .video-frame { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #000; border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+        .video-frame video, .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
+        .yt-facade { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; border: 0; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 18px; text-align: center; background: radial-gradient(500px 260px at 50% 40%, rgba(255,122,46,.25), transparent 70%), linear-gradient(135deg, #1b1233, #0e2238); font-family: inherit; }
+        .yt-facade .play { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; padding-left: 4px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 10px 30px rgba(255,122,46,.4); transition: transform .25s; }
+        .yt-facade:hover .play { transform: scale(1.08); }
+        .yt-note { font-size: .78rem; color: var(--muted); max-width: 340px; }
+        .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+        .media-grid.single { grid-template-columns: minmax(0, 860px); justify-content: center; }
+        .media-item h3 { font-family: var(--font-display); font-size: 1rem; margin: 14px 2px 2px; }
+        .media-item p { color: var(--muted); font-size: .92rem; margin: 0 2px; }
+        .modal-videos { display: grid; gap: 14px; padding: 18px 28px 0; }
+        .modal-videos:empty { display: none; }
+
+        /* Explore */
+        .explore-tabs { display: flex; justify-content: center; gap: 6px; margin: 0 auto 38px; width: fit-content; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+        .tab { font: 600 .92rem 'Outfit', sans-serif; color: var(--muted); background: transparent; border: none; padding: 10px 26px; border-radius: 999px; cursor: pointer; transition: all .25s; }
+        .tab:hover { color: var(--text); }
+        .tab[aria-selected="true"] { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 6px 18px rgba(255,122,46,.3); }
+
+        .explore-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+        .card { position: relative; text-align: left; font-family: inherit; color: inherit; cursor: pointer; padding: 0; min-height: 400px; background: var(--surface-solid); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; transition: transform .3s, border-color .3s, box-shadow .3s; }
+        .card:hover { transform: translateY(-6px); border-color: rgba(255,122,46,.5); box-shadow: 0 24px 50px rgba(0,0,0,.5), 0 0 40px rgba(255,122,46,.08); }
+        .card-img-wrap { position: absolute; inset: 0; overflow: hidden; }
+        .card-img { width: 100%; height: 100%; object-fit: cover; display: block; background: #151826; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+        .card:hover .card-img { transform: scale(1.07); }
+        .card-img-wrap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,10,20,.05) 25%, rgba(7,10,20,.82) 68%, rgba(7,10,20,.96) 100%); }
+        .card-video-badge { position: absolute; left: 14px; top: 14px; z-index: 2; font-size: .72rem; font-weight: 700; letter-spacing: .5px; padding: 4px 11px; border-radius: 999px; background: rgba(0,0,0,.65); border: 1px solid var(--line-strong); backdrop-filter: blur(6px); }
+        .card-body { position: relative; z-index: 2; padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 8px; }
+        .card-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; line-height: 1.2; transition: color .25s; }
+        .card:hover .card-title { color: var(--yellow); }
+        .card-tagline { color: #c4cedd; font-size: .96rem; }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+        .tag { font-size: .72rem; font-weight: 600; letter-spacing: .5px; padding: 3px 10px; border-radius: 999px; background: rgba(79,209,197,.14); color: var(--blue); border: 1px solid rgba(79,209,197,.28); backdrop-filter: blur(6px); }
+        .card-more { display: inline-block; color: var(--accent); font-size: .9rem; font-weight: 600; margin-top: 4px; transition: transform .25s; }
+        .card:hover .card-more { transform: translateX(6px); }
+        .empty { text-align: center; color: var(--muted); grid-column: 1 / -1; padding: 40px 0; }
+
+        /* Modal */
+        dialog.modal { margin: auto; width: min(940px, 94vw); max-height: 92vh; overflow: auto; background: var(--surface-solid); color: var(--text); border: 1px solid var(--line-strong); border-radius: 22px; padding: 0; box-shadow: 0 40px 120px rgba(0,0,0,.7); }
+        dialog.modal::backdrop { background: rgba(3,4,8,.8); backdrop-filter: blur(5px); }
+        dialog.modal[open] { animation: modalIn .3s cubic-bezier(.2,1.1,.4,1); }
+        .modal-close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.6); border: 1px solid var(--line-strong); color: #fff; font-size: 1.1rem; cursor: pointer; transition: background .2s, transform .3s; }
+        .modal-close:hover { background: var(--accent); transform: rotate(90deg); }
+        .gallery-main { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #151826; }
+        video.gallery-main { background: #000; object-fit: contain; }
+        .thumbs { display: flex; gap: 8px; padding: 12px 24px 0; overflow-x: auto; }
+        .thumb { width: 84px; height: 52px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid transparent; opacity: .6; transition: opacity .2s, border-color .2s, transform .2s; background: #151826; flex: none; }
+        .thumb.active, .thumb:hover { opacity: 1; border-color: var(--accent); }
+        .thumb:hover { transform: translateY(-2px); }
+        .modal-body { padding: 22px 28px 32px; }
+        .modal-body h3 { font-family: var(--font-display); font-size: 1.7rem; margin-bottom: 6px; }
+        .modal-tagline { color: var(--accent); font-weight: 500; margin-bottom: 14px; }
+        .modal-body p.desc { color: #cbd5e1; white-space: pre-line; }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(20px) scale(.97); } to { opacity: 1; transform: none; } }
+
+        /* Ranks */
+        .ranks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; max-width: 900px; margin: 0 auto; }
+        .rank-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 38px 30px 30px; display: flex; flex-direction: column; justify-content: space-between; transition: transform .25s, border-color .25s, box-shadow .25s; }
+        .rank-card:hover { transform: translateY(-5px); }
+        .rank-card.vip:hover { border-color: var(--blue); box-shadow: 0 18px 44px rgba(79,209,197,.12); }
+        .rank-card.mvp { border-color: rgba(255,200,87,.45); background: linear-gradient(180deg, rgba(255,200,87,.07), var(--surface) 40%); }
+        .rank-card.mvp:hover { border-color: var(--yellow); box-shadow: 0 18px 44px rgba(255,200,87,.16); }
+        .rank-badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); font-size: .7rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; padding: 5px 16px; border-radius: 999px; background: linear-gradient(135deg, var(--yellow), var(--accent)); color: #1a1208; white-space: nowrap; }
+        .rank-mascot { position: absolute; top: 16px; right: 18px; width: 56px; height: 56px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(79,209,197,.35)); }
+        .rank-title { font-family: var(--font-display); font-weight: 800; font-size: 2.3rem; line-height: 1.1; }
+        .vip .rank-title { color: var(--blue); }
+        .mvp .rank-title { color: var(--yellow); }
+        .rank-subtitle { color: var(--muted); font-size: .95rem; margin-bottom: 20px; }
+        .rank-features { list-style: none; margin-bottom: 26px; }
+        .rank-features li { padding: 11px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: center; font-size: .96rem; }
+        .rank-features li:last-child { border-bottom: none; }
+        .chk { flex: none; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 700; }
+        .vip .chk { background: rgba(79,209,197,.15); color: var(--blue); }
+        .mvp .chk { background: rgba(255,200,87,.15); color: var(--yellow); }
+        .rank-features code { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 5px; font-size: .88em; }
+
+        /* FAQ */
+        .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+        .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; transition: border-color .25s; }
+        .faq details[open] { border-color: rgba(255,122,46,.4); }
+        .faq summary { cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; font-size: 1.4rem; color: var(--accent); transition: transform .3s; line-height: 1; }
+        .faq details[open] summary::after { transform: rotate(45deg); }
+        .faq .ans { padding: 0 22px 20px; color: var(--muted); }
+
+        /* Redeem */
+        .redeem-box { position: relative; max-width: 580px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 24px; padding: 38px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+        .form-group:focus-within label { color: var(--accent); }
+        .form-control { width: 100%; background: rgba(0,0,0,.4); border: 1px solid var(--line-strong); padding: 14px 16px; border-radius: 12px; color: #fff; font: 400 1rem 'Outfit', sans-serif; transition: border-color .2s, box-shadow .2s; }
+        .form-control:hover { border-color: rgba(255,255,255,.3); }
+        .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,122,46,.15); }
+        #redeem-message { margin-top: 18px; padding: 14px; border-radius: 12px; display: none; text-align: center; font-weight: 500; }
+        .alert-success { background: rgba(52,211,153,.12); border: 1px solid var(--green); color: var(--green); }
+        .alert-error { background: rgba(239,68,68,.12); border: 1px solid #ef4444; color: #f87171; }
+
+        /* CTA */
+        .cta { position: relative; overflow: hidden; text-align: center; padding: 64px 28px; border-radius: 28px; border: 1px solid rgba(255,122,46,.35); background: radial-gradient(600px 260px at 50% 0%, rgba(255,122,46,.22), transparent 70%), var(--surface); }
+        .cta h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 3.6vw, 2.5rem); text-transform: uppercase; margin-bottom: 10px; }
+        .cta p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
+        .cta .btn-row { justify-content: center; }
+        .cta .btn-row .btn { flex: none; }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--line); padding: 54px 0 34px; color: var(--muted); font-size: .92rem; background: rgba(7,10,20,.7); }
+        .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; margin-bottom: 34px; }
+        .footer-mascot { width: 52px; height: 52px; object-fit: contain; display: block; margin-bottom: 12px; }
+        footer h4 { color: var(--text); font-family: var(--font-display); font-size: .95rem; letter-spacing: 1px; margin-bottom: 12px; }
+        footer ul { list-style: none; display: grid; gap: 8px; }
+        footer a { color: var(--muted); text-decoration: none; transition: color .2s; }
+        footer a:hover { color: var(--accent); }
+        .foot-bottom { border-top: 1px solid var(--line); padding-top: 22px; text-align: center; font-size: .8rem; opacity: .8; }
+
+        .toast { position: fixed; bottom: 28px; left: 50%; transform: translate(-50%, 20px); background: var(--surface-solid); border: 1px solid var(--accent); color: #fff; padding: 12px 22px; border-radius: 12px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: all .3s; z-index: 9999; }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        #to-top { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; background: var(--surface-solid); color: #fff; border: 1px solid var(--line-strong); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s, transform .3s, background .2s, box-shadow .2s; }
+        #to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+        #to-top:hover { background: var(--accent); box-shadow: 0 0 20px rgba(255,122,46,.4); }
+
+        /* Spotlight */
+        .card::before, .rank-card::before, .panel::before, .redeem-box::before, .step::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .3s; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255,122,46,.10), transparent 60%); }
+        .card:hover::before, .rank-card:hover::before, .panel:hover::before, .redeem-box:hover::before, .step:hover::after { opacity: 1; }
+
+        /* Reveal */
+        .reveal { opacity: 0; }
+        .reveal.in { opacity: 1; animation: revealUp .9s cubic-bezier(.2,.8,.2,1) var(--d, 0s) both; }
+        @keyframes revealUp {
+            from { opacity: 0; translate: var(--fx, 0px) var(--fy, 32px); scale: var(--fs, 1); filter: blur(var(--fb, 0px)); }
+            to   { opacity: 1; translate: 0px 0px; scale: 1; filter: blur(0px); }
+        }
+        .reveal[data-anim="left"]  { --fx: -70px; --fy: 0px; }
+        .reveal[data-anim="right"] { --fx: 70px;  --fy: 0px; }
+        .reveal[data-anim="zoom"]  { --fy: 36px; --fs: .9; --fb: 8px; }
+        .reveal[data-anim="up"]    { --fy: 48px; --fb: 4px; }
+        .card.reveal { --fy: 50px; --fs: .93; --fb: 8px; }
+        .card.reveal:not(.in) .card-img { transform: scale(1.25); }
+        .card.reveal.in .card-img { transition: transform 1.4s cubic-bezier(.2,.8,.2,1); }
+
+        /* Scroll-linked parallax (CSS-Variable --sy wird per JS gesetzt) */
+        .hero-bg { transform: translate3d(0, calc(var(--sy, 0) * .28px), 0) scale(1.1); will-change: transform; }
+        .hero-inner { transform: translate3d(0, calc(var(--sy, 0) * -.1px), 0); opacity: calc(1 - var(--sy, 0) / 750); will-change: transform, opacity; }
+        .scroll-hint { opacity: calc(1 - var(--sy, 0) / 160); }
+        body::after { content: ""; position: fixed; z-index: 0; pointer-events: none; width: 620px; height: 620px; right: -200px; top: 30vh; border-radius: 50%;
+            background: radial-gradient(circle, rgba(124,92,240,.13), transparent 65%);
+            transform: translate3d(0, calc(var(--sy, 0) * -.18px), 0); }
+        .section-kicker::before, .section-kicker::after { width: 0; transition: width .9s cubic-bezier(.2,.8,.2,1) .15s; }
+        .section-head.in .section-kicker::before, .section-head.in .section-kicker::after { width: 38px; }
+        .step .ico { transition: transform .6s cubic-bezier(.2,1.4,.4,1) .35s; transform: scale(.4) rotate(-25deg); }
+        .step.in .ico { transform: none; }
+        .rank-features li { transition: opacity .5s ease, transform .5s ease; }
+        .rank-card:not(.in) .rank-features li { opacity: 0; transform: translateX(-14px); }
+        .rank-card.in .rank-features li:nth-child(1) { transition-delay: .35s; }
+        .rank-card.in .rank-features li:nth-child(2) { transition-delay: .45s; }
+        .rank-card.in .rank-features li:nth-child(3) { transition-delay: .55s; }
+        .rank-card.in .rank-features li:nth-child(4) { transition-delay: .65s; }
+        .rank-card.in .rank-features li:nth-child(5) { transition-delay: .75s; }
+        .rank-card.in .rank-features li:nth-child(6) { transition-delay: .85s; }
+        @media (prefers-reduced-motion: no-preference) {
+            .section-head:not(.in) .section-title { clip-path: inset(0 100% 0 0); }
+            .section-head.in .section-title { animation: wipe 1s cubic-bezier(.2,.8,.2,1) .1s both; }
+            @keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-bg, .hero-inner, body::after { transform: none; }
+            .hero-inner { opacity: 1; }
+        }
+
+        /* ===== Cinematic Hero: 3D-Skin + Trailer-Effekte ===== */
+        .hero > .container { width: 100%; max-width: 1360px; }
+        .hero-inner { z-index: 3; }
+        .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+        @media (min-width: 1101px) { .hero-inner { grid-template-columns: 1.1fr .8fr .95fr; gap: 28px; } }
+        .hero-inner.no-char { grid-template-columns: 1.15fr .85fr; }
+
+        .hero-fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+        .hero-fx.top { z-index: 4; }
+        .hero-fx .rays { position: absolute; inset: -30% -10% 20% 20%; transform-origin: 78% 0;
+            background: repeating-conic-gradient(from 195deg at 78% -8%, transparent 0 3deg, rgba(255,200,87,.12) 4deg 5.2deg, transparent 6.4deg 11deg);
+            mix-blend-mode: screen; opacity: .7; filter: blur(5px);
+            -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 78%); mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+            animation: raysSway 14s ease-in-out infinite alternate; }
+        @keyframes raysSway { from { transform: rotate(-3deg); opacity: .5; } to { transform: rotate(3deg); opacity: .85; } }
+        .hero-fx .fog { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; filter: blur(20px);
+            background: radial-gradient(40% 60% at 25% 70%, rgba(255,160,90,.15), transparent 70%), radial-gradient(35% 55% at 70% 80%, rgba(79,209,197,.11), transparent 70%);
+            animation: fogDrift 22s ease-in-out infinite alternate; }
+        .hero-fx .fog.f2 { bottom: -20%; height: 45%; opacity: .8; animation-duration: 30s; animation-direction: alternate-reverse; }
+        @keyframes fogDrift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+        .hero-fx .vignette { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%); }
+        .hero-fx .grain { position: absolute; inset: -50%; opacity: .09; mix-blend-mode: overlay; animation: grain 1s steps(6) infinite;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+        @keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-4%,3%); } 40% { transform: translate(3%,-4%); } 60% { transform: translate(-3%,-2%); } 80% { transform: translate(4%,4%); } 100% { transform: translate(0,0); } }
+        .bokeh i { position: absolute; bottom: -8%; border-radius: 50%; opacity: 0; filter: blur(2px);
+            background: radial-gradient(circle, rgba(255,200,87,.6), rgba(255,122,46,.14) 60%, transparent 70%); animation: bokeh linear infinite; }
+        @keyframes bokeh { 0% { opacity: 0; transform: translateY(0) scale(.6); } 20% { opacity: var(--o, .4); } 100% { opacity: 0; transform: translateY(-70vh) scale(1.4); } }
+        .cine { position: absolute; left: 0; right: 0; height: 12vh; background: #000; z-index: 6; pointer-events: none; animation: barOut 1.5s cubic-bezier(.7,0,.2,1) 1.4s forwards; }
+        .cine.t { top: 0; } .cine.b { bottom: 0; }
+        @keyframes barOut { to { height: 0; } }
+        .shots { animation: kenburns 26s ease-in-out infinite alternate; }
+        @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.13) translate(-1.2%, -1%); } }
+
+        /* --- 3D-Charakter --- */
+        .hero-char-wrap { --u: 17px; --u: clamp(9px, calc((100svh - 200px) / 36), 21px);
+            position: relative; align-self: end; height: calc(var(--u) * 32); min-width: calc(var(--u) * 14); margin-bottom: -50px;
+            transform: translate3d(0, calc(var(--sy, 0) * .14px), 0); }
+        .hero-char { position: absolute; inset: 0; animation: charIn 2.2s cubic-bezier(.2,.8,.2,1) .4s both; }
+        @keyframes charIn { from { opacity: 0; transform: translateY(70px) scale(1.18); filter: blur(16px); } to { opacity: 1; transform: none; filter: blur(0px); } }
+        .char-aura { position: absolute; inset: -15% -50% -8%; background: radial-gradient(closest-side, rgba(255,122,46,.30), rgba(255,122,46,.08) 55%, transparent 72%); animation: aura 4s ease-in-out infinite alternate; }
+        @keyframes aura { from { opacity: .6; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
+        .char-ground { position: absolute; left: -35%; right: -35%; bottom: calc(var(--u) * -2.4); height: calc(var(--u) * 4.8); border-radius: 50%;
+            background: radial-gradient(closest-side, rgba(0,0,0,.7), rgba(0,0,0,.25) 55%, transparent 72%); }
+        .char-ground::before { content: ""; position: absolute; inset: 22% 8%; border-radius: 50%; border: 1px solid rgba(255,200,87,.4);
+            box-shadow: 0 0 40px rgba(255,122,46,.35), inset 0 0 30px rgba(255,122,46,.25); animation: ring 3s ease-in-out infinite alternate; }
+        @keyframes ring { from { opacity: .5; transform: scale(.92); } to { opacity: 1; transform: scale(1.04); } }
+        .scene { position: absolute; inset: 0; perspective: calc(var(--u) * 110); perspective-origin: 50% 35%;
+            filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)) drop-shadow(0 0 36px rgba(255,122,46,.2)); }
+        .tilt, .sway { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 60%; }
+        .tilt { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s ease-out; }
+        .sway { animation: sway 9s ease-in-out infinite alternate; }
+        @keyframes sway { from { transform: rotateY(-26deg); } to { transform: rotateY(26deg); } }
+        .rig-host { position: absolute; left: 50%; top: calc(var(--u) * 14); width: 0; height: 0; transform-style: preserve-3d; }
+        .p3 { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+        .face { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            background-image: var(--skin); background-repeat: no-repeat; image-rendering: pixelated; }
+        .f-top { filter: brightness(1.2); } .f-front { filter: brightness(1); } .f-left { filter: brightness(1.05); }
+        .f-right { filter: brightness(.72); } .f-back { filter: brightness(.55); } .f-bottom { filter: brightness(.45); }
+        .a-bob { animation: bob 3s ease-in-out infinite; }
+        @keyframes bob { 0%, 100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0, calc(var(--u) * -.35), 0); } }
+        .a-head { animation: headlook 7s ease-in-out infinite; }
+        @keyframes headlook { 0%, 100% { transform: rotateY(-16deg) rotateX(2deg); } 50% { transform: rotateY(14deg) rotateX(-3deg); } }
+        .a-swing { animation: swing 3.5s ease-in-out infinite; }
+        @keyframes swing { 0%, 100% { transform: rotateX(8deg); } 50% { transform: rotateX(-8deg); } }
+        .a-legr { animation: swing 3.5s ease-in-out infinite reverse; }
+        .a-legl { animation: swing 3.5s ease-in-out infinite; }
+        .a-wave { animation: wave 7s ease-in-out infinite; }
+        @keyframes wave {
+            0%, 100% { transform: rotateZ(calc(var(--dir, 1) * 4deg)); }
+            8%  { transform: rotateZ(calc(var(--dir, 1) * 150deg)); }
+            16% { transform: rotateZ(calc(var(--dir, 1) * 172deg)); }
+            24% { transform: rotateZ(calc(var(--dir, 1) * 140deg)); }
+            32% { transform: rotateZ(calc(var(--dir, 1) * 172deg)); }
+            40% { transform: rotateZ(calc(var(--dir, 1) * 140deg)); }
+            48% { transform: rotateZ(calc(var(--dir, 1) * 172deg)); }
+            56% { transform: rotateZ(calc(var(--dir, 1) * 140deg)); }
+            64% { transform: rotateZ(calc(var(--dir, 1) * 172deg)); }
+            72% { transform: rotateZ(calc(var(--dir, 1) * 150deg)); }
+            85% { transform: rotateZ(calc(var(--dir, 1) * 150deg)); }
+            96% { transform: rotateZ(calc(var(--dir, 1) * 4deg)); }
+        }
+        .hero-char-wrap.paused * { animation-play-state: paused !important; }
+        @media (max-width: 1100px) {
+            .hero-char-wrap { position: absolute; right: -4%; bottom: 0; margin: 0; opacity: .38; pointer-events: none; --u: 11px; --u: clamp(7px, calc((100svh - 260px) / 46), 13px); z-index: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cine { display: none; }
+            .hero-bg, .hero-inner, body::after, .hero-char-wrap { transform: none; }
+            .a-wave { transform: rotateZ(calc(var(--dir, 1) * 150deg)); }
+        }
+
+        /* Admin */
+        dialog.admin, dialog.legal { margin: auto; padding: 0; overflow: hidden; display: none; flex-direction: column; background: var(--surface-solid); color: var(--text); border: 1px solid var(--line-strong); border-radius: 20px; box-shadow: 0 40px 120px rgba(0,0,0,.7); }
+        dialog.admin { width: min(980px, 96vw); height: min(86vh, 800px); }
+        dialog.legal { width: min(860px, 94vw); height: min(88vh, 860px); }
+        dialog.admin[open], dialog.legal[open] { display: flex; animation: modalIn .35s cubic-bezier(.2,1.2,.4,1); }
+        dialog.admin::backdrop, dialog.legal::backdrop { background: rgba(3,4,8,.8); backdrop-filter: blur(4px); }
+        .adm-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+        .adm-top h3 { font-family: var(--font-display); font-size: 1rem; letter-spacing: 1px; }
+        .adm-user { color: var(--muted); font-size: .85rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .adm-tabs { display: flex; gap: 6px; padding: 12px 20px 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+        .adm-tab { background: none; border: none; color: var(--muted); font: 600 .9rem 'Outfit', sans-serif; padding: 10px 14px; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+        .adm-tab:hover { color: var(--text); }
+        .adm-tab.active { color: #fff; border-bottom-color: var(--accent); }
+        .adm-body { padding: 20px; overflow: auto; flex: 1; }
+        .adm-center { max-width: 460px; margin: 40px auto; text-align: center; }
+        .adm-center h4 { font-family: var(--font-display); margin-bottom: 10px; }
+        .adm-center p, .adm-note { color: var(--muted); font-size: .93rem; margin-bottom: 18px; }
+        .adm-center ol { text-align: left; color: var(--muted); font-size: .9rem; padding-left: 20px; display: grid; gap: 6px; }
+        .adm-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; background: rgba(255,255,255,.02); }
+        .adm-row .grow { flex: 1; min-width: 0; }
+        .adm-row .grow b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .adm-row .grow small { color: var(--muted); }
+        .adm-thumb { width: 64px; height: 40px; border-radius: 8px; object-fit: cover; background: #151826; flex: none; }
+        .adm-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+        .adm-bar .spacer { flex: 1; }
+        .adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .adm-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+        .adm-field label { font-size: .75rem; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+        .adm-field textarea { min-height: 110px; resize: vertical; }
+        .adm-imgs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+        .adm-img { position: relative; width: 120px; height: 76px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-strong); }
+        .adm-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .adm-img button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: none; background: rgba(0,0,0,.75); color: #fff; cursor: pointer; font-size: .75rem; }
+        .adm-img button:hover { background: #ef4444; }
+        .adm-btn { font: 600 .85rem 'Outfit', sans-serif; padding: 8px 14px; border-radius: 8px; cursor: pointer; border: 1px solid var(--line-strong); background: rgba(255,255,255,.05); color: var(--text); transition: background .2s, border-color .2s; }
+        .adm-btn:hover { background: rgba(255,255,255,.1); border-color: var(--blue); }
+        .adm-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; }
+        .adm-btn.danger:hover { background: rgba(239,68,68,.2); border-color: #ef4444; color: #f87171; }
+        .adm-btn:disabled { opacity: .5; cursor: wait; }
+        .adm-pill { font-size: .72rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+        .adm-pill.VIP { background: rgba(79,209,197,.15); color: var(--blue); }
+        .adm-pill.MVP { background: rgba(255,200,87,.15); color: var(--yellow); }
+        .adm-msg { margin-top: 12px; font-size: .88rem; }
+        .adm-msg.err { color: #f87171; } .adm-msg.ok { color: var(--green); }
+
+        .legal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 0 20px; border-bottom: 1px solid var(--line); }
+        .legal-tabs { display: flex; gap: 4px; overflow-x: auto; }
+        .legal-top .adm-btn { margin-bottom: 10px; }
+        .legal-body { padding: 24px 28px 40px; overflow: auto; flex: 1; line-height: 1.7; color: #cbd5e1; font-size: .96rem; }
+        .legal-body h2 { font-family: var(--font-display); font-size: 1.35rem; color: #fff; margin-bottom: 4px; }
+        .legal-body h3 { font-size: 1.02rem; color: #fff; margin: 22px 0 6px; }
+        .legal-body p, .legal-body ul { margin-bottom: 10px; }
+        .legal-body ul { padding-left: 22px; display: grid; gap: 6px; }
+        .legal-body a { color: var(--blue); }
+        .legal-body .meta { color: var(--muted); font-size: .85rem; }
+        .ph { background: rgba(255,200,87,.14); color: var(--yellow); padding: 0 4px; border-radius: 4px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 70px; text-align: center; }
+            .hero p.lead { margin-inline: auto; }
+            .hero-actions { justify-content: center; }
+            .join-card { text-align: left; max-width: 520px; margin: 0 auto; width: 100%; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .stat:nth-child(2) { border-right: none; }
+            .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+            .steps { grid-template-columns: 1fr; }
+            .foot-grid { grid-template-columns: 1fr; }
+            .menu-toggle { display: block; }
+            nav { position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; align-items: stretch; background: rgba(7,10,20,.97); border-bottom: 1px solid var(--line); padding: 14px 24px 20px; display: none; }
+            nav.open { display: flex; }
+            nav a.nav-link { padding: 12px 8px; }
+            nav .btn { margin: 8px 0 0; }
+            .btn-lang { margin: 8px 0 0; }
+            .media-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 700px) { .adm-grid { grid-template-columns: 1fr; } .explore-grid { grid-template-columns: 1fr; } .scroll-hint { display: none; } }
+    </style>
+</head>
+<body>
+    <div id="progress" aria-hidden="true"></div>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="header-left">
+                <button class="gear-btn" id="gear-btn" aria-label="Admin" title="Admin">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+                <a href="#top" class="brand" aria-label="MEJT">
+                    <img src="assets/logo.png" alt="MEJT Logo" class="logo-img" onerror="this.style.visibility='hidden'">
+                    <div class="brand-title"><span>M</span><span>E</span><span>J</span><span>T</span></div>
+                </a>
+            </div>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+
+            <nav id="main-nav">
+                <a class="nav-link" href="#top" data-en="Home" data-de="Startseite">Home</a>
+                <a class="nav-link" href="#join" data-en="How to join" data-de="Beitreten">How to join</a>
+                <a class="nav-link" id="nav-media" href="#media" style="display:none" data-en="Videos" data-de="Videos">Videos</a>
+                <a class="nav-link" href="#explore" data-en="Explore" data-de="Entdecken">Explore</a>
+                <a class="nav-link" href="#ranks" data-en="Ranks" data-de="Ränge">Ranks</a>
+                <a class="nav-link" href="#redeem" data-en="Redeem Code" data-de="Code einlösen">Redeem Code</a>
+                <a class="nav-link" href="https://sites.google.com/view/mejt-minecraftserver/agbs" target="_blank" rel="noopener" data-en="Rules" data-de="Regeln">Rules</a>
+                <a class="btn btn-discord btn-sm" href="https://discord.com/invite/8ZeQGhSGq6" target="_blank" rel="noopener">Discord</a>
+                <button id="lang-toggle-btn" class="btn-lang" onclick="toggleLanguage()" aria-label="Switch language">🌐 <span id="lang-btn-text">DE</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-bg" aria-hidden="true"><div class="shots" id="hero-shots"></div></div>
+            <div class="hero-fx" aria-hidden="true"><div class="rays"></div><div class="fog"></div><div class="fog f2"></div></div>
+            <div class="container">
+                <div class="hero-inner">
+                    <div class="hero-content">
+                        <div class="eyebrow" data-en="Official MEJT Network" data-de="Offizielles MEJT Netzwerk">Official MEJT Network</div>
+                        <h1 data-en="26.3 <span>Minecraft</span> Experience" data-de="26.3 <span>Minecraft</span> Erlebnis">26.3 <span>Minecraft</span> Experience</h1>
+                        <p class="lead" data-en="Welcome to MEJT! Join our community, unlock VIP ranks and discover custom gamemodes on a minecraft java server."
+                           data-de="Willkommen auf MEJT! Tritt unserer Community bei, sichere dir VIP-Ränge und entdecke eigene Spielmodi auf einem minecraft java Server.">
+                            Welcome to MEJT! Join our community, unlock VIP ranks and discover custom gamemodes on a minecraft java server.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#explore" class="btn btn-primary" data-en="Explore Possibilities" data-de="Möglichkeiten entdecken">Explore Possibilities</a>
+                            <a href="https://discord.com/invite/8ZeQGhSGq6" class="btn btn-ghost" target="_blank" rel="noopener" data-en="Join Discord" data-de="Discord beitreten">Join Discord</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-char-wrap" id="hero-char" aria-hidden="true">
+                        <div class="hero-char">
+                            <div class="char-aura"></div>
+                            <div class="char-ground"></div>
+                            <div class="scene"><div class="tilt"><div class="sway"><div class="rig-host" id="char-rig"></div></div></div></div>
+                        </div>
+                    </div>
+
+                    <div class="join-card">
+                        <img class="mascot" src="assets/mascot.png" alt="MEJT Allay Mascot" onerror="this.style.display='none'">
+                        <h3 data-en="SERVER IP" data-de="SERVER IP">SERVER IP</h3>
+                        <p class="sub" data-en="Click to copy the server address." data-de="Klicke, um die Serveradresse zu kopieren.">Click to copy the server address.</p>
+                        <button class="ip-box" onclick="copyIP('mejt.bunix.de')" aria-label="Copy server IP">
+                            <span class="ip-text">mejt.bunix.de</span>
+                            <span class="ip-copy" data-en="COPY" data-de="KOPIEREN">COPY</span>
+                        </button>
+                        <div class="join-divider"></div>
+                        <h3 data-en="WHITELIST ACCESS" data-de="WHITELIST-ZUGANG">WHITELIST ACCESS</h3>
+                        <p class="sub" data-en="To play on MEJT you need to be whitelisted via one of our community groups."
+                           data-de="Um auf MEJT zu spielen, musst du dich über eine unserer Community-Gruppen whitelisten lassen.">To play on MEJT you need to be whitelisted via one of our community groups.</p>
+                        <div class="btn-row">
+                            <a href="https://discord.com/invite/8ZeQGhSGq6" class="btn btn-discord btn-sm" target="_blank" rel="noopener">Discord</a>
+                            <a href="https://signal.group/#CjQKII74w55DfKtd1r7JVIlr2EJtYO6xOtL56B6MW5MaGMgiEhDg_eEWsL9J1BN0qruCrFos" class="btn btn-signal btn-sm" target="_blank" rel="noopener">Signal</a>
+                        </div>
+                        <div class="join-meta">
+                            <span class="chip">Java Edition</span>
+                            <span class="chip">26.3</span>
+                            <span class="chip">Whitelist</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-fx top" aria-hidden="true"><div class="bokeh" id="bokeh"></div><div class="vignette"></div><div class="grain"></div></div>
+            <div class="cine t" aria-hidden="true"></div><div class="cine b" aria-hidden="true"></div>
+            <div class="scroll-hint" aria-hidden="true"></div>
+        </div>
+
+        <div class="container">
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat"><b data-count="26.3" data-dec="1">26.3</b><span data-en="Java Edition" data-de="Java Edition">Java Edition</span></div>
+                <div class="stat"><b data-count="2" data-suffix="+">2+</b><span data-en="Custom Gamemodes" data-de="Eigene Spielmodi">Custom Gamemodes</span></div>
+                <div class="stat"><b>24/7</b><span data-en="Community on Discord" data-de="Community auf Discord">Community on Discord</span></div>
+                <div class="stat"><b data-en="Free" data-de="Gratis">Free</b><span data-en="To play" data-de="Spielbar">To play</span></div>
+            </div>
+
+            <!-- How to join -->
+            <section id="join">
+                <div class="section-head">
+                    <div class="section-kicker" data-en="Get started" data-de="Los geht's">Get started</div>
+                    <h2 class="section-title" data-en="Join in 3 steps" data-de="In 3 Schritten dabei">Join in 3 steps</h2>
+                    <p class="section-subtitle" data-en="From zero to the lantern-lit lobby in a few minutes." data-de="In wenigen Minuten von null in die laternenbeleuchtete Lobby.">From zero to the lantern-lit lobby in a few minutes.</p>
+                </div>
+                <div class="steps">
+                    <div class="step reveal">
+                        <div class="ico">💬</div>
+                        <h3 data-en="Get whitelisted" data-de="Whitelist beantragen">Get whitelisted</h3>
+                        <p data-en="Join our Discord or Signal group and request your whitelist spot." data-de="Tritt unserem Discord oder der Signal-Gruppe bei und beantrage deinen Whitelist-Platz.">Join our Discord or Signal group and request your whitelist spot.</p>
+                    </div>
+                    <div class="step reveal" style="--d:.1s">
+                        <div class="ico">🌐</div>
+                        <h3 data-en="Add the server" data-de="Server hinzufügen">Add the server</h3>
+                        <p data-en="Open Minecraft Java 26.3, add the server and use the address mejt.bunix.de." data-de="Öffne Minecraft Java 26.3, füge den Server hinzu und nutze die Adresse mejt.bunix.de.">Open Minecraft Java 26.3, add the server and use the address mejt.bunix.de.</p>
+                    </div>
+                    <div class="step reveal" style="--d:.2s">
+                        <div class="ico">🎮</div>
+                        <h3 data-en="Pick your mode" data-de="Modus wählen">Pick your mode</h3>
+                        <p data-en="Spawn in the lobby, try the parkour and choose your gamemode or world." data-de="Spawne in der Lobby, probiere den Parkour und wähle deinen Spielmodus oder deine Welt.">Spawn in the lobby, try the parkour and choose your gamemode or world.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Videos -->
+            <section id="media" style="display:none">
+                <div class="section-head">
+                    <div class="section-kicker" data-en="Watch" data-de="Ansehen">Watch</div>
+                    <h2 class="section-title" data-en="Videos" data-de="Videos">Videos</h2>
+                    <p class="section-subtitle" data-en="Trailers and impressions from MEJT." data-de="Trailer und Eindrücke von MEJT.">Trailers and impressions from MEJT.</p>
+                </div>
+                <div class="media-grid" id="media-grid"></div>
+            </section>
+
+            <!-- Explore Possibilities -->
+            <section id="explore">
+                <div class="section-head">
+                    <div class="section-kicker" data-en="What awaits you" data-de="Das erwartet dich">What awaits you</div>
+                    <h2 class="section-title" data-en="Explore Possibilities" data-de="Möglichkeiten entdecken">Explore Possibilities</h2>
+                    <p class="section-subtitle" data-en="Discover our gamemodes and worlds and find out what you can do on MEJT."
+                       data-de="Entdecke unsere Spielmodi und Welten und finde heraus, was du auf MEJT machen kannst.">Discover our gamemodes and worlds and find out what you can do on MEJT.</p>
+                </div>
+
+                <div class="explore-tabs" role="tablist">
+                    <button class="tab" role="tab" aria-selected="true" data-tab="gamemodes" data-en="Gamemodes" data-de="Spielmodi">Gamemodes</button>
+                    <button class="tab" role="tab" aria-selected="false" data-tab="worlds" data-en="Worlds" data-de="Welten">Worlds</button>
+                </div>
+
+                <div class="explore-grid" id="explore-grid"></div>
+            </section>
+
+            <!-- Ranks -->
+            <section id="ranks">
+                <div class="section-head">
+                    <div class="section-kicker" data-en="Support the server" data-de="Unterstütze den Server">Support the server</div>
+                    <h2 class="section-title" data-en="Perks & Ranks" data-de="Perks & Ränge">Perks & Ranks</h2>
+                    <p class="section-subtitle" data-en="Thank you for supporting MEJT ❤" data-de="Danke für deine Unterstützung ❤">Thank you for supporting MEJT ❤</p>
+                </div>
+
+                <div class="ranks-grid">
+                    <div class="rank-card vip">
+                        <img class="rank-mascot" src="assets/mascot.png" alt="" aria-hidden="true" onerror="this.style.display='none'">
+                        <div>
+                            <div class="rank-title">VIP</div>
+                            <div class="rank-subtitle" data-en="Server Supporter Rank" data-de="Server-Supporter-Rang">Server Supporter Rank</div>
+                            <ul class="rank-features">
+                                <li><span class="chk">✓</span> <span data-en="Allay Cosmetics Set" data-de="Allay Cosmetics Set">Allay Cosmetics Set</span></li>
+                                <li><span class="chk">✓</span> <span data-en="Cookie Clicker Premium Page" data-de="Cookie Clicker Premium Seite">Cookie Clicker Premium Page</span></li>
+                                <li><span class="chk">✓</span> <span><code>/lobby</code> & <code>/warp spawn</code> Shortcut</span></li>
+                                <li><span class="chk">✓</span> <span data-en="Exclusive VIP tag in chat" data-de="Exklusiver VIP-Tag im Chat">Exclusive VIP tag in chat</span></li>
+                                <li><span class="chk">✓</span> <span data-en="Server Supporter status" data-de="Server-Supporter-Status">Server Supporter status</span></li>
+                            </ul>
+                        </div>
+                        <a href="#redeem" class="btn btn-ghost btn-block" data-en="Redeem Code" data-de="Code einlösen">Redeem Code</a>
+                    </div>
+
+                    <div class="rank-card mvp">
+                        <div class="rank-badge" data-en="Best value" data-de="Beliebteste Wahl">Best value</div>
+                        <div>
+                            <div class="rank-title">MVP</div>
+                            <div class="rank-subtitle" data-en="Ultimate Supporter Rank" data-de="Ultimativer Supporter-Rang">Ultimate Supporter Rank</div>
+                            <ul class="rank-features">
+                                <li><span class="chk">✓</span> <span data-en="8 cosmetics of your choice" data-de="8 Cosmetics nach Wahl">8 cosmetics of your choice</span></li>
+                                <li><span class="chk">✓</span> <span data-en="All VIP perks included" data-de="Alle VIP-Perks inklusive">All VIP perks included</span></li>
+                                <li><span class="chk">✓</span> <span data-en="Exclusive MVP tag in chat" data-de="Exklusiver MVP-Tag im Chat">Exclusive MVP tag in chat</span></li>
+                                <li><span class="chk">✓</span> <span data-en="Cookie Clicker Premium page" data-de="Cookie Clicker Premium Zugang">Cookie Clicker Premium access</span></li>
+                                <li><span class="chk">✓</span> <span data-en="Full warp & teleport shortcuts" data-de="Alle Warp- & Teleport-Shortcuts">Full warp & teleport shortcuts</span></li>
+                                <li><span class="chk">✓</span> <span data-en="And much more" data-de="Und vieles mehr">And much more</span></li>
+                            </ul>
+                        </div>
+                        <a href="#redeem" class="btn btn-primary btn-block" data-en="Redeem Code" data-de="Code einlösen">Redeem Code</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Redeem -->
+            <section id="redeem">
+                <div class="section-head">
+                    <div class="section-kicker" data-en="Voucher" data-de="Gutschein">Voucher</div>
+                    <h2 class="section-title" data-en="Redeem Coupon Code" data-de="Gutschein einlösen">Redeem Coupon Code</h2>
+                    <p class="section-subtitle" data-en="Received a VIP or MVP voucher code? Claim it below." data-de="Du hast einen VIP- oder MVP-Gutscheincode erhalten? Löse ihn hier ein.">Received a VIP or MVP voucher code? Claim it below.</p>
+                </div>
+
+                <div class="redeem-box">
+                    <form id="coupon-form">
+                        <div class="form-group">
+                            <label for="mc-username" data-en="Minecraft Username" data-de="Minecraft-Name">Minecraft Username</label>
+                            <input type="text" id="mc-username" class="form-control" placeholder="e.g. Steve123" data-en-placeholder="e.g. Steve123" data-de-placeholder="z. B. Steve123" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="coupon-code" data-en="Voucher Code" data-de="Gutschein-Code">Voucher Code</label>
+                            <input type="text" id="coupon-code" class="form-control" placeholder="Enter code" data-en-placeholder="Enter code" data-de-placeholder="Code eingeben" required style="text-transform: uppercase;">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" data-en="Activate Code" data-de="Code aktivieren">Activate Code</button>
+                    </form>
+                    <div id="redeem-message" role="status"></div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section id="faq">
+                <div class="section-head">
+                    <div class="section-kicker" data-en="Questions" data-de="Fragen">Questions</div>
+                    <h2 class="section-title" data-en="FAQ" data-de="FAQ">FAQ</h2>
+                </div>
+                <div class="faq">
+                    <details class="reveal">
+                        <summary data-en="Which Minecraft version do I need?" data-de="Welche Minecraft-Version brauche ich?">Which Minecraft version do I need?</summary>
+                        <div class="ans" data-en="MEJT runs on Minecraft Java Edition 26.3." data-de="MEJT läuft auf Minecraft Java Edition 26.3.">MEJT runs on Minecraft Java Edition 26.3.</div>
+                    </details>
+                    <details class="reveal">
+                        <summary data-en="How do I get whitelisted?" data-de="Wie komme ich auf die Whitelist?">How do I get whitelisted?</summary>
+                        <div class="ans" data-en="Join our Discord or Signal group and ask the team to whitelist your Minecraft name." data-de="Tritt unserem Discord oder der Signal-Gruppe bei und bitte das Team, deinen Minecraft-Namen freizuschalten.">Join our Discord or Signal group and ask the team to whitelist your Minecraft name.</div>
+                    </details>
+                    <details class="reveal">
+                        <summary data-en="Is MEJT free to play?" data-de="Ist MEJT kostenlos?">Is MEJT free to play?</summary>
+                        <div class="ans" data-en="Yes. Ranks only unlock cosmetic and convenience perks." data-de="Ja. Ränge schalten nur kosmetische und komfortbezogene Vorteile frei.">Yes. Ranks only unlock cosmetic and convenience perks.</div>
+                    </details>
+                    <details class="reveal">
+                        <summary data-en="How do I activate my VIP / MVP code?" data-de="Wie aktiviere ich meinen VIP-/MVP-Code?">How do I activate my VIP / MVP code?</summary>
+                        <div class="ans" data-en="Enter your name and code in the voucher form above, then also run /redeem (code) in the game." data-de="Gib deinen Namen und Code im Gutschein-Formular oben ein und führe im Spiel zusätzlich /redeem (code) aus.">Enter your name and code in the voucher form above, then also run /redeem (code) in the game.</div>
+                    </details>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section style="padding-bottom:90px">
+                <div class="cta reveal">
+                    <h2 data-en="Ready to play?" data-de="Bereit zu spielen?">Ready to play?</h2>
+                    <p data-en="Grab the server IP, get whitelisted and meet the community." data-de="Hol dir die Server-IP, lass dich whitelisten und lerne die Community kennen.">Grab the server IP, get whitelisted and meet the community.</p>
+                    <div class="btn-row">
+                        <button class="btn btn-primary" onclick="copyIP('mejt.bunix.de')" data-en="Copy server IP" data-de="Server-IP kopieren">Copy server IP</button>
+                        <a href="https://discord.com/invite/8ZeQGhSGq6" class="btn btn-discord" target="_blank" rel="noopener">Discord</a>
+                        <a href="https://signal.group/#CjQKII74w55DfKtd1r7JVIlr2EJtYO6xOtL56B6MW5MaGMgiEhDg_eEWsL9J1BN0qruCrFos" class="btn btn-signal" target="_blank" rel="noopener">Signal</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="foot-grid">
+                <div>
+                    <img class="footer-mascot" src="assets/mascot.png" alt="MEJT Allay" onerror="this.style.display='none'">
+                    <strong style="color:var(--text)">MEJT Minecraft Network</strong>
+                    <p style="margin-top:6px" data-en="A community-driven Minecraft Java server with custom gamemodes and a lantern-lit lobby." data-de="Ein community-getriebener Minecraft-Java-Server mit eigenen Spielmodi und laternenbeleuchteter Lobby.">A community-driven Minecraft Java server with custom gamemodes and a lantern-lit lobby.</p>
+                </div>
+                <div>
+                    <h4 data-en="Legal" data-de="Rechtliches">Legal</h4>
+                    <ul>
+                        <li><a href="#impressum" data-legal="impressum" data-en="Legal Notice" data-de="Impressum">Legal Notice</a></li>
+                        <li><a href="#datenschutz" data-legal="datenschutz" data-en="Privacy Policy" data-de="Datenschutz">Privacy Policy</a></li>
+                        <li><a href="#agb" data-legal="agb" data-en="Terms (AGB)" data-de="AGB">Terms (AGB)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 data-en="Community" data-de="Community">Community</h4>
+                    <ul>
+                        <li><a href="https://sites.google.com/view/mejt-minecraftserver/agbs" target="_blank" rel="noopener" data-en="Server Rules" data-de="Serverregeln">Server Rules</a></li>
+                        <li><a href="https://discord.com/invite/8ZeQGhSGq6" target="_blank" rel="noopener">Discord Support</a></li>
+                        <li><a href="#" onclick="copyIP('mejt.bunix.de');return false;">mejt.bunix.de</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <p>© 2026 MEJT Minecraft Network</p>
+                <p style="margin-top:6px" data-en="MEJT is an unofficial fan project and not affiliated with Mojang Studios or Microsoft." data-de="MEJT ist ein inoffizielles Fan-Projekt und steht in keiner Verbindung zu Mojang Studios oder Microsoft.">MEJT is an unofficial fan project and not affiliated with Mojang Studios or Microsoft.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Explore detail modal -->
+    <dialog class="modal" id="explore-modal" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+        <img class="gallery-main" id="modal-main-img" alt="">
+        <video class="gallery-main" id="modal-main-video" controls muted loop playsinline preload="metadata" style="display:none"></video>
+        <div class="thumbs" id="modal-thumbs"></div>
+        <div class="modal-videos" id="modal-videos"></div>
+        <div class="modal-body">
+            <h3 id="modal-title"></h3>
+            <div class="modal-tagline" id="modal-tagline"></div>
+            <p class="desc" id="modal-desc"></p>
+        </div>
+    </dialog>
+
+    <dialog class="legal" id="legal-modal" aria-label="Legal">
+        <div class="legal-top">
+            <div class="legal-tabs" id="legal-tabs"></div>
+            <button class="adm-btn" id="legal-close" aria-label="Close">✕</button>
+        </div>
+        <div class="legal-body" id="legal-body"></div>
+    </dialog>
+
+    <dialog class="admin" id="admin-modal" aria-label="Admin">
+        <div class="adm-top">
+            <h3>⚙ MEJT ADMIN</h3>
+            <div class="adm-user" id="adm-user"></div>
+            <button class="adm-btn" id="adm-close" aria-label="Close">✕</button>
+        </div>
+        <div id="adm-root" style="display:flex;flex-direction:column;flex:1;min-height:0;"></div>
+    </dialog>
+
+    <button id="to-top" aria-label="Back to top">↑</button>
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- ==========================================================================
+         GOOGLE / FIREBASE KONFIGURATION (Admin-Panel, Gutscheine, Explore-Inhalte)
+         ========================================================================== -->
+    <script>
+    window.MEJT_CONFIG = {
+      firebase: {
+        apiKey: "AIzaSyB1YOkupNjHLWHecg3cH60qW7oMeNFnZCU",
+        authDomain: "mejt-1054d.firebaseapp.com",
+        projectId: "mejt-1054d",
+        appId: "1:966763106285:web:16377bf92c23ba48e161e4"
+      },
+      adminEmails: ["vulcanos.the.real.one@gmail.com"]
+    };
+    </script>
+    <script type="module">
+    (async () => {
+        const cfg = (window.MEJT_CONFIG || {}).firebase;
+        if (!cfg || !cfg.apiKey || /^DEIN/i.test(cfg.apiKey)) return;
+        try {
+            const base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+            const [app, auth, fs] = await Promise.all([
+                import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')
+            ]);
+            const a = app.initializeApp(cfg);
+            window.FB = { auth: auth.getAuth(a), db: fs.getFirestore(a), a: auth, fs: fs };
+            window.dispatchEvent(new Event('fb-ready'));
+        } catch (err) {
+            console.error('Firebase konnte nicht geladen werden:', err);
+            window.FB_ERROR = err;
+            window.dispatchEvent(new Event('fb-error'));
+        }
+    })();
+    </script>
+
+    <!-- VIDEOS (leer = Bereich bleibt unsichtbar) -->
+    <script>
+    window.MEJT_MEDIA = [
+      // { title: { en: "Server Trailer", de: "Server-Trailer" }, text: { en: "", de: "" }, src: "assets/videos/trailer.mp4", poster: "" }
+    ];
+    </script>
+
+    <!-- STARTSEITE: Hintergrund-Bilder / Videos (Vollbild im Hero) -->
+    <script>
+    window.MEJT_HERO = [
+      "assets/videos/tree.mp4",
+      "assets/videos/moon.mp4",
+      "assets/videos/river.mp4",
+      "assets/videos/srimp.mp4",
+      "assets/videos/arcarde.mp4"
+      // , "assets/videos/lobby.mp4"
+    ];
+    </script>
+
+    <!-- 3D-SKIN IM HERO (winkender Charakter)
+         src:  Pfad zur Skin-Datei (64x64 PNG), z. B. "assets/skin.png"; false = Charakter aus
+         slim: 'auto' (erkennt Alex/Steve selbst), true (Alex, 3px Arme) oder false (Steve, 4px Arme)
+         wave: 'right' (winkt mit dem rechten Arm des Skins) oder 'left' -->
+    <script>
+    window.MEJT_SKIN = { src: "assets/skin.png", slim: "auto", wave: "right" };
+    </script>
+
+    <!-- EXPLORE: Gamemodes & Worlds (unverändert aus deiner Seite) -->
+    <script>
+    window.MEJT_EXPLORE = {
+
+      gamemodes: [
+        {
+          title:       { en: "Bedwars", de: "Bedwars" },
+          tagline:     { en: "Defend your bed, destroy the others.", de: "Verteidige dein Bett, zerstöre die anderen." },
+          description: {
+            en: "Classic team PvP: gather resources, upgrade your base and eliminate every rival bed. Replace this text with your own description of the mode.",
+            de: "Klassisches Team-PvP: Sammle Ressourcen, rüste deine Basis auf und zerstöre die Betten der Gegner. Ersetze diesen Text durch deine eigene Beschreibung."
+          },
+          images: ["assets/explore/bedwars1.jpg", "assets/explore/bedwars2.jpg"],
+          videos: [],
+          tags: ["PvP", "Teams"]
+        },
+        {
+          title:       { en: "Cookie Clicker", de: "Cookie Clicker" },
+          tagline:     { en: "Click, upgrade, climb the ranking.", de: "Klicken, upgraden, im Ranking aufsteigen." },
+          description: {
+            en: "in-game clicker game with Cookie’s",
+            de: "ins spiel eingebautes Clicker spiel mit Keksen"
+          },
+          images: ["assets/explore/cookie.jpg"],
+          videos: [],
+          tags: ["Casual"]
+        }
+      ],
+
+      worlds: [
+        {
+          title:       { en: "Main Lobby", de: "Haupt-Lobby" },
+          tagline:     { en: "A lantern-lit Japanese night market.", de: "Ein laternenbeleuchteter Nachtmarkt." },
+          description: {
+            en: "Your hub for everything on MEJT: wander through lantern-lit streets, pass the ramen and sushi stands under the giant maple tree and relax by the pond. Talk to the fisherman who buys your catch, try the lobby parkour and pick your gamemode.",
+            de: "Dein Startpunkt für alles auf MEJT: Schlendere durch laternenbeleuchtete Gassen, vorbei an den Ramen- und Sushi-Ständen unter dem riesigen Ahornbaum, und entspann dich am Teich. Sprich mit dem Fischer, der deinen Fang kauft, probiere den Lobby-Parkour und wähle deinen Spielmodus."
+          },
+          images: ["assets/lobby/hero.jpg", "assets/lobby/markt.jpg", "assets/lobby/teich.jpg", "assets/lobby/spawn.jpg", "assets/lobby/gasse.jpg"],
+          videos: [],
+          tags: ["Spawn", "Parkour", "Fishing"]
+        },
+        {
+          title:       { en: "Friendly Survival World", de: "Friedliche Survival-Welt" },
+          tagline:     { en: "Build, explore and thrive.", de: "Bauen, entdecken, überleben." },
+          description: {
+            en: "Tell players about rules, size, special biomes or events of this world.",
+            de: "Erzähle den Spielern von Regeln, Größe, besonderen Biomen oder Events dieser Welt."
+          },
+          images: ["assets/explore/survival-1.jpg"],
+          videos: [],
+          tags: ["Survival"]
+        }
+      ]
+
+    };
+    </script>
+
+    <script>
+        /* ======================= 0. HELPERS ======================= */
+        function mk(tag, props, ...kids) {
+            const el = document.createElement(tag);
+            Object.entries(props || {}).forEach(([k, v]) => {
+                if (v == null || v === false) return;
+                if (k === 'class') el.className = v;
+                else if (k === 'text') el.textContent = v;
+                else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+                else if (v === true) el.setAttribute(k, '');
+                else el.setAttribute(k, v);
+            });
+            kids.flat().forEach(c => { if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(c)); });
+            return el;
+        }
+
+        /* ======================= 1. LANGUAGE ======================= */
+        let currentLang = 'en';
+        try { currentLang = localStorage.getItem('mejt_lang') || 'en'; } catch (e) {}
+
+        function t(obj) {
+            if (!obj) return '';
+            if (typeof obj === 'string') return obj;
+            return obj[currentLang] || obj.en || obj.de || '';
+        }
+
+        function updateLanguageUI() {
+            document.documentElement.lang = currentLang;
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const val = (currentLang === 'de' && el.getAttribute('data-de')) ? el.getAttribute('data-de') : el.getAttribute('data-en');
+                el.innerHTML = val;
+            });
+            document.querySelectorAll('[data-en-placeholder]').forEach(input => {
+                input.placeholder = (currentLang === 'de' && input.getAttribute('data-de-placeholder'))
+                    ? input.getAttribute('data-de-placeholder') : input.getAttribute('data-en-placeholder');
+            });
+            document.getElementById('lang-btn-text').innerText = currentLang === 'en' ? 'DE' : 'EN';
+            renderExplore();
+            renderMedia();
+            if (document.getElementById('explore-modal').open && currentItem) fillModal(currentItem);
+            if (typeof refreshLegal === 'function') refreshLegal();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'de' : 'en';
+            try { localStorage.setItem('mejt_lang', currentLang); } catch (e) {}
+            updateLanguageUI();
+        }
+
+        /* ======================= 2. MOBILE MENU ======================= */
+        const nav = document.getElementById('main-nav');
+        const menuBtn = document.getElementById('menu-toggle');
+        menuBtn.addEventListener('click', () => {
+            const open = nav.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', open);
+        });
+        nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false);
+        }));
+
+        /* ======================= 3. COPY IP + TOAST ======================= */
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+        function copyIP(ip) {
+            const done = () => {
+                showToast(currentLang === 'de' ? 'IP kopiert: ' + ip : 'IP copied: ' + ip);
+                const box = document.querySelector('.ip-box'), lbl = box && box.querySelector('.ip-copy');
+                if (box && lbl) {
+                    box.classList.add('copied'); lbl.textContent = '✓';
+                    setTimeout(() => { box.classList.remove('copied'); lbl.innerHTML = lbl.getAttribute(currentLang === 'de' ? 'data-de' : 'data-en'); }, 1800);
+                }
+            };
+            if (navigator.clipboard) { navigator.clipboard.writeText(ip).then(done).catch(done); } else { done(); }
+        }
+
+        /* ======================= 4. VIDEOS ======================= */
+        function ytId(u) {
+            const m = String(u || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
+            return m ? m[1] : null;
+        }
+
+        function makeVideo(src, title, poster) {
+            const wrap = mk('div', { class: 'video-frame' });
+            const id = ytId(src);
+            if (id) {
+                wrap.append(mk('button', {
+                    class: 'yt-facade', type: 'button', 'aria-label': (currentLang === 'de' ? 'Video abspielen: ' : 'Play video: ') + (title || ''),
+                    onclick: () => {
+                        wrap.replaceChildren(mk('iframe', {
+                            src: 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0',
+                            title: title || 'Video', loading: 'lazy', allowfullscreen: true,
+                            allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+                        }));
+                    }
+                }, mk('span', { class: 'play', text: '▶' }),
+                   mk('span', { class: 'yt-note', text: currentLang === 'de'
+                        ? 'Zum Laden klicken. Dabei werden Daten an YouTube (Google) übertragen.'
+                        : 'Click to load. Data will be sent to YouTube (Google).' })));
+            } else {
+                const v = mk('video', { controls: true, preload: 'metadata', playsinline: true, poster: poster || null });
+                v.src = src;
+                wrap.append(v);
+            }
+            return wrap;
+        }
+
+        function renderMedia() {
+            const list = (window.MEJT_MEDIA || []).filter(m => m && m.src);
+            const sec = document.getElementById('media');
+            const link = document.getElementById('nav-media');
+            const grid = document.getElementById('media-grid');
+            sec.style.display = list.length ? '' : 'none';
+            link.style.display = list.length ? '' : 'none';
+            grid.replaceChildren();
+            grid.classList.toggle('single', list.length === 1);
+            list.forEach((m, i) => {
+                const title = t(m.title);
+                const item = mk('div', { class: 'media-item reveal' }, makeVideo(m.src, title, m.poster),
+                    title ? mk('h3', { text: title }) : null,
+                    t(m.text) ? mk('p', { text: t(m.text) }) : null);
+                item.style.setProperty('--d', (i * 0.08) + 's');
+                grid.appendChild(item);
+            });
+            if (typeof observeReveals === 'function') observeReveals();
+        }
+
+        /* ======================= 5. EXPLORE POSSIBILITIES ======================= */
+        const DEFAULT_EXPLORE = window.MEJT_EXPLORE || { gamemodes: [], worlds: [] };
+        let EXPLORE = DEFAULT_EXPLORE;
+        let currentTab = 'gamemodes';
+        let currentItem = null;
+
+        function placeholderImg(label) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500">
+                <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3a1a12"/><stop offset="1" stop-color="#0e1a30"/></linearGradient></defs>
+                <rect width="800" height="500" fill="url(#g)"/>
+                <text x="400" y="270" font-family="Arial, sans-serif" font-size="44" font-weight="bold" fill="rgba(255,255,255,.55)" text-anchor="middle">${String(label || '').replace(/[<&>]/g, '')}</text></svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function setImg(img, src, label) {
+            img.onerror = () => { img.onerror = null; img.src = placeholderImg(label); };
+            img.src = src || placeholderImg(label);
+        }
+
+        const isVid = src => /\.(mp4|webm|mov)(\?.*)?$/i.test(String(src || ''));
+        function mediaEl(src, label, cls) {
+            if (isVid(src)) {
+                const v = document.createElement('video');
+                v.className = cls || ''; v.src = src;
+                v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = 'metadata';
+                v.setAttribute('muted', ''); v.setAttribute('aria-label', label || '');
+                v.addEventListener('error', () => {
+                    if (v.parentElement && v.parentElement.id === 'hero-shots') return;
+                    const i = document.createElement('img'); i.className = v.className; i.alt = label || '';
+                    i.src = placeholderImg(label || 'Video'); v.replaceWith(i);
+                });
+                return v;
+            }
+            const i = document.createElement('img'); i.className = cls || ''; i.alt = label || '';
+            setImg(i, src, label || ''); return i;
+        }
+
+        function renderExplore() {
+            const grid = document.getElementById('explore-grid');
+            grid.innerHTML = '';
+            document.querySelectorAll('.tab').forEach(tab => tab.setAttribute('aria-selected', tab.dataset.tab === currentTab));
+
+            const items = EXPLORE[currentTab] || [];
+            if (!items.length) {
+                const p = document.createElement('p');
+                p.className = 'empty';
+                p.textContent = currentLang === 'de' ? 'Hier folgen bald Inhalte.' : 'Content coming soon.';
+                grid.appendChild(p);
+                return;
+            }
+
+            items.forEach(item => {
+                const title = t(item.title);
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'card reveal';
+                card.style.setProperty('--d', (grid.children.length * 0.08) + 's');
+
+                const wrap = document.createElement('div');
+                wrap.className = 'card-img-wrap';
+                const img = mediaEl((item.images || [])[0], title, 'card-img');
+                if (img.tagName === 'IMG') img.loading = 'lazy';
+                wrap.appendChild(img);
+
+                const body = document.createElement('div');
+                body.className = 'card-body';
+                const h = document.createElement('div'); h.className = 'card-title'; h.textContent = title;
+                const tl = document.createElement('div'); tl.className = 'card-tagline'; tl.textContent = t(item.tagline);
+                body.append(h, tl);
+
+                if (item.tags && item.tags.length) {
+                    const tags = document.createElement('div'); tags.className = 'tags';
+                    item.tags.forEach(x => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = x; tags.appendChild(s); });
+                    body.appendChild(tags);
+                }
+                const more = document.createElement('span');
+                more.className = 'card-more';
+                more.textContent = currentLang === 'de' ? 'Mehr erfahren →' : 'Learn more →';
+                body.appendChild(more);
+
+                card.append(wrap);
+                if (item.videos && item.videos.length) {
+                    const b = document.createElement('span'); b.className = 'card-video-badge'; b.textContent = '▶ Video';
+                    card.appendChild(b);
+                }
+                card.append(body);
+                card.addEventListener('click', () => openModal(item));
+                grid.appendChild(card);
+            });
+            if (typeof observeReveals === 'function') observeReveals();
+        }
+
+        document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+            currentTab = tab.dataset.tab;
+            renderExplore();
+        }));
+
+        const modal = document.getElementById('explore-modal');
+        function fillModal(item) {
+            const title = t(item.title);
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-tagline').textContent = t(item.tagline);
+            document.getElementById('modal-desc').textContent = t(item.description);
+
+            const main = document.getElementById('modal-main-img');
+            const thumbs = document.getElementById('modal-thumbs');
+            thumbs.innerHTML = '';
+            const images = (item.images && item.images.length) ? item.images : [null];
+            const mainVid = document.getElementById('modal-main-video');
+            main.alt = title;
+            const showMain = src => {
+                if (isVid(src)) {
+                    main.style.display = 'none'; mainVid.style.display = 'block'; mainVid.src = src; mainVid.play().catch(() => {});
+                } else {
+                    mainVid.pause(); mainVid.removeAttribute('src'); mainVid.load(); mainVid.style.display = 'none';
+                    main.style.display = 'block'; setImg(main, src, title);
+                }
+            };
+            showMain(images[0]);
+
+            if (images.length > 1) {
+                images.forEach((src, i) => {
+                    const th = isVid(src) ? Object.assign(document.createElement('video'), { muted: true, preload: 'metadata', src: src + '#t=0.1' }) : document.createElement('img');
+                    th.className = 'thumb' + (i === 0 ? ' active' : '');
+                    if (th.tagName === 'IMG') { th.alt = title + ' ' + (i + 1); setImg(th, src, title); }
+                    th.addEventListener('click', () => {
+                        showMain(src);
+                        thumbs.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+                        th.classList.add('active');
+                    });
+                    thumbs.appendChild(th);
+                });
+                thumbs.style.display = 'flex';
+            } else {
+                thumbs.style.display = 'none';
+            }
+
+            const vids = document.getElementById('modal-videos');
+            vids.replaceChildren(...(item.videos || []).filter(Boolean).map(src => makeVideo(src, title)));
+        }
+        function openModal(item) {
+            currentItem = item;
+            fillModal(item);
+            modal.showModal();
+        }
+        document.getElementById('modal-close').addEventListener('click', () => modal.close());
+        modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+        modal.addEventListener('close', () => {
+            currentItem = null; document.getElementById('modal-videos').replaceChildren();
+            const mv = document.getElementById('modal-main-video'); mv.pause(); mv.removeAttribute('src'); mv.load();
+        });
+
+        /* ======================= 6. COUPONS ======================= */
+        // HINWEIS: Alles in dieser Datei ist öffentlich einsehbar (GitHub Pages).
+        const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1499483927939645590/d5ENDXmWlYfBYO9aR-roW450NufMaHHcJPv0ujVFRkSDVJa858DKH32V2M9Zk9-1AkJo";
+
+        const VALID_COUPONS = {
+            "MEJT2026": { rank: "VIP", description: "Free VIP Access" },
+            "MEJT-VIP-FREE": { rank: "VIP", description: "VIP Rank Code" },
+            "MEJT-MVP-CREW": { rank: "MVP", description: "MVP Elite Rank Code" },
+            "WELCOME-MEJT": { rank: "VIP", description: "Welcome Gift VIP" }
+        };
+
+        document.getElementById("coupon-form").addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const username = document.getElementById("mc-username").value.trim();
+            const codeInput = document.getElementById("coupon-code").value.trim().toUpperCase();
+            const box = document.getElementById("redeem-message");
+            box.style.display = "none";
+            box.className = "";
+
+            let result;
+            const btn = this.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            try {
+                if (window.FB) result = await redeemRemote(username, codeInput);
+                else if (VALID_COUPONS[codeInput]) result = { ok: true, rank: VALID_COUPONS[codeInput].rank };
+                else result = { ok: false, reason: 'invalid' };
+            } catch (err) {
+                console.error(err);
+                result = { ok: false, reason: 'error' };
+            }
+            btn.disabled = false;
+
+            if (result.ok) {
+                const rank = result.rank;
+                box.className = "alert-success";
+                box.innerHTML = currentLang === 'de'
+                    ? `<strong>Erfolg!</strong> Code für den <strong>${rank}-Rang</strong> wurde eingelöst.<br>Dein Rang wird dir in Kürze freigeschaltet. Führe im Spiel zusätzlich <code>/redeem (code)</code> aus.`
+                    : `<strong>Success!</strong> Code redeemed for <strong>${rank} rank</strong>.<br>Your rank will be granted shortly. Also run <code>/redeem (code)</code> on our Minecraft server.`;
+                box.style.display = "block";
+                await sendDiscordNotification(username, codeInput, rank);
+                this.reset();
+            } else {
+                const msgs = {
+                    invalid: ['<strong>Ungültiger Code.</strong> Bitte prüfe deine Eingabe oder kontaktiere das Team auf Discord.', '<strong>Invalid code.</strong> Please check your input or contact support on Discord.'],
+                    used:    ['<strong>Code bereits aufgebraucht.</strong> Dieser Code wurde schon eingelöst.', '<strong>Code already used.</strong> This code has been fully redeemed.'],
+                    error:   ['<strong>Fehler.</strong> Bitte versuche es später erneut oder kontaktiere das Team auf Discord.', '<strong>Error.</strong> Please try again later or contact support on Discord.']
+                };
+                box.className = "alert-error";
+                box.innerHTML = msgs[result.reason || 'invalid'][currentLang === 'de' ? 0 : 1];
+                box.style.display = "block";
+            }
+        });
+
+        async function sendDiscordNotification(username, code, rank) {
+            if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL.includes("HIER_DEIN_DISCORD_WEBHOOK")) return;
+            const payload = {
+                embeds: [{
+                    title: "🎁 Neuer Gutschein eingelöst!",
+                    color: rank === "MVP" ? 66319 : 16711935,
+                    fields: [
+                        { name: "🎮 Minecraft Username", value: `\`${username}\``, inline: true },
+                        { name: "🔑 Code", value: `\`${code}\``, inline: true },
+                        { name: "⭐ Rang", value: `**${rank}**`, inline: true }
+                    ],
+                    footer: { text: "MEJT Network • mejt.bunix.de" },
+                    timestamp: new Date().toISOString()
+                }]
+            };
+            try {
+                await fetch(DISCORD_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+            } catch (err) { console.error("Discord notification failed:", err); }
+        }
+
+        /* ======================= 7. EMBERS ======================= */
+        (function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            const colors = ['#ff7a2e', '#ffc857', '#ff9f43', '#4fd1c5'];
+            const particles = [];
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            window.addEventListener('resize', resize); resize();
+            for (let i = 0; i < 24; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                    r: Math.random() * 1.5 + 0.6, c: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 0.18, vy: -(Math.random() * 0.25 + 0.08),
+                    a: Math.random() * 0.45 + 0.2, ph: Math.random() * Math.PI * 2
+                });
+            }
+            (function loop(t) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx + Math.sin(t / 2200 + p.ph) * 0.12; p.y += p.vy;
+                    if (p.y < -4) { p.y = canvas.height + 4; p.x = Math.random() * canvas.width; }
+                    if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.globalAlpha = p.a * (0.75 + 0.25 * Math.sin(t / 900 + p.ph));
+                    ctx.shadowColor = p.c; ctx.shadowBlur = 8; ctx.fillStyle = p.c; ctx.fill();
+                });
+                ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+                requestAnimationFrame(loop);
+            })(0);
+        })();
+
+        /* ======================= 8. EFFECTS ======================= */
+        const canHover = window.matchMedia('(hover: hover)').matches;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let revealObserver = null;
+
+        function observeReveals() {
+            const els = document.querySelectorAll('.reveal:not(.in)');
+            if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+            if (!revealObserver) {
+                revealObserver = new IntersectionObserver(entries => {
+                    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revealObserver.unobserve(en.target); } });
+                }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            }
+            els.forEach(e => revealObserver.observe(e));
+        }
+        function setupStaticReveals() {
+            document.querySelectorAll('.hero-content, .join-card, .stats, .section-head, .explore-tabs, .rank-card, .redeem-box, .step, .faq details, .cta').forEach(el => el.classList.add('reveal'));
+            const anim = (sel, fn) => document.querySelectorAll(sel).forEach((el, i) => fn(el, i));
+            anim('.hero-content', el => { el.dataset.anim = 'left'; });
+            anim('.join-card', el => { el.dataset.anim = 'right'; el.style.setProperty('--d', '.2s'); });
+            anim('.stats', el => { el.dataset.anim = 'zoom'; });
+            anim('.step', (el, i) => { el.dataset.anim = ['left', 'up', 'right'][i % 3]; el.style.setProperty('--d', (i * 0.14) + 's'); });
+            anim('.rank-card', (el, i) => { el.dataset.anim = i % 2 ? 'right' : 'left'; });
+            anim('.faq details', (el, i) => { el.dataset.anim = i % 2 ? 'right' : 'left'; el.style.setProperty('--d', (i * 0.08) + 's'); });
+            anim('.redeem-box, .cta', el => { el.dataset.anim = 'zoom'; });
+            observeReveals();
+            setupCounters();
+        }
+
+        /* Zahlen zählen hoch, sobald sie sichtbar werden */
+        function setupCounters() {
+            const els = document.querySelectorAll('[data-count]');
+            if (!els.length) return;
+            const run = el => {
+                const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
+                if (reduceMotion) { el.textContent = end.toFixed(dec) + suf; return; }
+                const t0 = performance.now(), dur = 1600;
+                (function tick(now) {
+                    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+                    el.textContent = (end * e).toFixed(dec) + suf;
+                    if (p < 1) requestAnimationFrame(tick);
+                })(t0);
+            };
+            if (!('IntersectionObserver' in window)) { els.forEach(run); return; }
+            const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } }), { threshold: 0.6 });
+            els.forEach(e => io.observe(e));
+        }
+
+        /* Parallax: Scrollposition als CSS-Variable */
+        (function () {
+            if (reduceMotion) return;
+            let ticking = false;
+            const root = document.documentElement;
+            const upd = () => { root.style.setProperty('--sy', Math.min(window.scrollY, 1400)); ticking = false; };
+            window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(upd); ticking = true; } }, { passive: true });
+            upd();
+        })();
+
+        if (canHover) {
+            document.addEventListener('pointermove', e => {
+                const el = e.target.closest && e.target.closest('.card, .rank-card, .panel, .redeem-box, .step');
+                if (!el) return;
+                const r = el.getBoundingClientRect();
+                el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            });
+        }
+
+        (function () {
+            const bar = document.getElementById('progress');
+            const header = document.querySelector('.site-header');
+            const toTop = document.getElementById('to-top');
+            const links = [...document.querySelectorAll('nav a.nav-link[href^="#"]')];
+            let ticking = false;
+            function onScroll() {
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+                header.classList.toggle('scrolled', window.scrollY > 20);
+                toTop.classList.toggle('show', window.scrollY > 600);
+                let active = '#top';
+                links.forEach(l => {
+                    const target = document.querySelector(l.getAttribute('href'));
+                    if (target && target.offsetParent !== null && l.getAttribute('href') !== '#top' && target.getBoundingClientRect().top <= 160) active = l.getAttribute('href');
+                });
+                links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === active));
+                ticking = false;
+            }
+            window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+            toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            onScroll();
+        })();
+
+        /* Hero: Vollbild-Slideshow (Bilder 5 s, Videos einmal bis zum Ende) */
+        (function () {
+            const box = document.getElementById('hero-shots');
+            if (!box) return;
+            (window.MEJT_HERO || []).forEach(src => {
+                let e;
+                if (isVid(src)) e = mediaEl(src, 'MEJT Lobby', '');
+                else { e = document.createElement('img'); e.alt = 'MEJT Lobby'; e.src = src; }
+                e.addEventListener('error', () => {
+                    const wasCur = slides()[cur] === e;
+                    e.remove();
+                    if (cur >= slides().length) cur = 0;
+                    if (wasCur) { show(cur); schedule(); }
+                }, { once: true });
+                if (e.tagName === 'VIDEO') {
+                    e.loop = false; e.autoplay = false; e.removeAttribute('loop'); e.removeAttribute('autoplay');
+                    e.addEventListener('ended', () => { if (slides()[cur] === e) go(); });
+                }
+                box.appendChild(e);
+            });
+            const slides = () => [...box.children];
+            let cur = 0, timer = null;
+            const IMAGE_MS = 5000, VIDEO_MAX_MS = 60000;
+
+            function show(n) {
+                slides().forEach((e, k) => {
+                    e.classList.toggle('on', k === n);
+                    if (e.tagName !== 'VIDEO') return;
+                    if (k === n && !reduceMotion) { try { e.currentTime = 0; } catch (_) {} e.play().catch(() => {}); }
+                    else e.pause();
+                });
+            }
+            function schedule() {
+                clearTimeout(timer);
+                const e = slides()[cur];
+                if (!e) return;
+                timer = setTimeout(go, e.tagName === 'VIDEO' ? VIDEO_MAX_MS : IMAGE_MS);
+            }
+            function go() {
+                const n = slides().length;
+                if (n < 2) return;
+                cur = (cur + 1) % n;
+                show(cur); schedule();
+            }
+
+            const first = slides();
+            if (!first.length) return;
+            if (first.length === 1 && first[0].tagName === 'VIDEO') first[0].loop = true;
+            show(0);
+            if (first.length > 1 && !reduceMotion) schedule();
+        })();
+
+        /* ======================= 9. 3D-SKIN (winkt im Hero) + Trailer-Bokeh ======================= */
+        (function () {
+            const hero = document.querySelector('.hero');
+            const wrap = document.getElementById('hero-char');
+            const host = document.getElementById('char-rig');
+
+            // Bokeh-Lichtpunkte (Tiefenunschärfe wie im Trailer)
+            const bk = document.getElementById('bokeh');
+            if (bk && !reduceMotion) {
+                for (let i = 0; i < 14; i++) {
+                    const s = 14 + Math.random() * 46;
+                    const el = document.createElement('i');
+                    el.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;--o:${(.18 + Math.random() * .35).toFixed(2)};animation-duration:${(9 + Math.random() * 12).toFixed(1)}s;animation-delay:${(-Math.random() * 18).toFixed(1)}s`;
+                    bk.appendChild(el);
+                }
+            }
+            if (!wrap || !host || !hero) return;
+
+            const cfg = Object.assign({ src: 'assets/skin.png', slim: 'auto', wave: 'right' }, window.MEJT_SKIN || {});
+            const dropChar = () => { wrap.remove(); const hi = document.querySelector('.hero-inner'); if (hi) hi.classList.add('no-char'); };
+            if (!cfg.src) { dropChar(); return; }
+
+            const U = n => `calc(var(--u)*${+n.toFixed(4)})`;
+
+            // Eine Box (Quader) aus sechs Flächen der Skin-Textur
+            function box(u, v, w, h, d, inflate) {
+                const W = w + inflate, H = h + inflate, D = d + inflate;
+                const defs = [
+                    ['front',  u + d,             v + d, w, h, W, H, `translateZ(${U(D / 2)})`],
+                    ['back',   u + d + w + d,     v + d, w, h, W, H, `rotateY(180deg) translateZ(${U(D / 2)})`],
+                    ['right',  u,                 v + d, d, h, D, H, `rotateY(-90deg) translateZ(${U(W / 2)})`],
+                    ['left',   u + d + w,         v + d, d, h, D, H, `rotateY(90deg) translateZ(${U(W / 2)})`],
+                    ['top',    u + d,             v,     w, d, W, D, `rotateX(90deg) translateZ(${U(H / 2)})`],
+                    ['bottom', u + d + w,         v,     w, d, W, D, `rotateX(-90deg) translateZ(${U(H / 2)})`]
+                ];
+                const g = document.createElement('div');
+                g.className = 'p3';
+                defs.forEach(([name, tu, tv, tw, th, fw, fh, tf]) => {
+                    const sx = fw / tw, sy = fh / th;
+                    const f = document.createElement('div');
+                    f.className = 'face f-' + name;
+                    f.style.cssText =
+                        `width:${U(fw)};height:${U(fh)};margin-left:${U(-fw / 2)};margin-top:${U(-fh / 2)};` +
+                        `background-size:${U(64 * sx)} ${U(64 * sy)};background-position:${U(-tu * sx)} ${U(-tv * sy)};transform:${tf}`;
+                    g.appendChild(f);
+                });
+                return g;
+            }
+            // Körperteil = Basisschicht + Overlay-Schicht (Hut, Jacke, Ärmel ...)
+            function part(base, over, inflate) {
+                const p = document.createElement('div');
+                p.className = 'p3';
+                p.appendChild(box(base[0], base[1], base[2], base[3], base[4], 0));
+                if (over) p.appendChild(box(over[0], over[1], base[2], base[3], base[4], inflate));
+                return p;
+            }
+            const place = (x, y, ...kids) => {
+                const e = document.createElement('div');
+                e.className = 'p3';
+                e.style.transform = `translate3d(${U(x)},${U(y)},0)`;
+                kids.forEach(k => e.appendChild(k));
+                return e;
+            };
+            // Gelenk: root sitzt an der Drehachse, hold bekommt die Animation
+            const joint = (x, y, cls, dir) => {
+                const root = place(x, y), hold = document.createElement('div');
+                hold.className = 'p3 ' + cls;
+                if (dir) hold.style.setProperty('--dir', dir);
+                root.appendChild(hold);
+                return { root, hold };
+            };
+
+            function build(slim, modern) {
+                const aw = slim ? 3 : 4, ax = 4 + aw / 2;
+                wrap.style.setProperty('--skin', `url("${cfg.src}")`);
+                const rightWaves = cfg.wave !== 'left';
+
+                const bob = document.createElement('div');
+                bob.className = 'p3 a-bob';
+                bob.appendChild(place(0, 0, part([16, 16, 8, 12, 4], [16, 32], .5)));
+
+                const head = joint(0, -6, 'a-head');
+                head.hold.appendChild(place(0, -4, part([0, 0, 8, 8, 8], [32, 0], 1)));
+                bob.appendChild(head.root);
+
+                const armR = joint(-ax, -6, rightWaves ? 'a-wave' : 'a-swing', 1);
+                armR.hold.appendChild(place(0, 6, part([40, 16, aw, 12, 4], [40, 32], .5)));
+                const armLUv = modern ? part([32, 48, aw, 12, 4], [48, 48], .5) : part([40, 16, aw, 12, 4], null, 0);
+                const armL = joint(ax, -6, rightWaves ? 'a-swing' : 'a-wave', -1);
+                armL.hold.appendChild(place(0, 6, armLUv));
+                bob.appendChild(armR.root); bob.appendChild(armL.root);
+
+                const legR = joint(-2, 6, 'a-legr');
+                legR.hold.appendChild(place(0, 6, part([0, 16, 4, 12, 4], [0, 32], .5)));
+                const legL = joint(2, 6, 'a-legl');
+                legL.hold.appendChild(place(0, 6, modern ? part([16, 48, 4, 12, 4], [0, 48], .5) : part([0, 16, 4, 12, 4], null, 0)));
+
+                host.append(bob, legR.root, legL.root);
+            }
+
+            const img = new Image();
+            img.onerror = dropChar;
+            img.onload = () => {
+                let slim = cfg.slim === true;
+                if (cfg.slim === 'auto') {
+                    try {   // Alex-Skins haben in der letzten Arm-Pixelspalte nur transparente Pixel
+                        const c = document.createElement('canvas'); c.width = c.height = 64;
+                        const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+                        const d = x.getImageData(55, 20, 1, 12).data;
+                        slim = ![...d].filter((_, i) => i % 4 === 3).some(a => a > 0);
+                    } catch (e) { slim = false; }
+                }
+                build(slim, img.naturalHeight >= 64);
+            };
+            img.src = cfg.src;
+
+            // Maus bewegt die Kamera um den Charakter
+            if (canHover && !reduceMotion) {
+                const tilt = wrap.querySelector('.tilt');
+                hero.addEventListener('pointermove', e => {
+                    const r = hero.getBoundingClientRect();
+                    const nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+                    tilt.style.setProperty('--ry', (nx * 34).toFixed(1) + 'deg');
+                    tilt.style.setProperty('--rx', (-ny * 14).toFixed(1) + 'deg');
+                });
+                hero.addEventListener('pointerleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
+            }
+            // Animation pausieren, wenn der Hero nicht sichtbar ist
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(([en]) => wrap.classList.toggle('paused', !en.isIntersecting)).observe(hero);
+            }
+        })();
+
+        /* ======================= 10. FIREBASE + ADMIN PANEL ======================= */
+        const MCFG = window.MEJT_CONFIG || {};
+        const ADMIN_EMAILS = (MCFG.adminEmails || []).map(x => String(x).toLowerCase());
+        const fbConfigured = !!(MCFG.firebase && MCFG.firebase.apiKey && !/^DEIN/i.test(MCFG.firebase.apiKey));
+        let adminUser = null;
+
+        function isAdmin(u) { return !!(u && u.email && u.emailVerified && ADMIN_EMAILS.includes(u.email.toLowerCase())); }
+
+        async function loadRemoteExplore() {
+            if (!window.FB) return;
+            try {
+                const { collection, getDocs } = FB.fs;
+                const snap = await getDocs(collection(FB.db, 'explore'));
+                if (snap.empty) { EXPLORE = DEFAULT_EXPLORE; renderExplore(); return; }
+                const data = { gamemodes: [], worlds: [] };
+                snap.forEach(d => { const x = d.data(); if (data[x.type]) data[x.type].push(Object.assign({ id: d.id }, x)); });
+                Object.keys(data).forEach(k => data[k].sort((a, b) => (a.order || 0) - (b.order || 0)));
+                EXPLORE = data;
+                renderExplore();
+            } catch (err) { console.warn('Explore konnte nicht aus Firestore geladen werden:', err); }
+        }
+
+        async function redeemRemote(username, rawCode) {
+            const code = rawCode.toUpperCase();
+            if (!/^[A-Z0-9_-]{3,64}$/.test(code)) return { ok: false, reason: 'invalid' };
+            const { doc, collection, runTransaction, serverTimestamp } = FB.fs;
+            const ref = doc(FB.db, 'coupons', code);
+            return runTransaction(FB.db, async tx => {
+                const snap = await tx.get(ref);
+                if (!snap.exists()) return { ok: false, reason: 'invalid' };
+                const c = snap.data();
+                if (c.active === false) return { ok: false, reason: 'invalid' };
+                const uses = c.uses || 0;
+                if (c.maxUses > 0 && uses >= c.maxUses) return { ok: false, reason: 'used' };
+                tx.update(ref, { uses: uses + 1 });
+                tx.set(doc(collection(FB.db, 'redemptions')), { username: username.slice(0, 32), code, rank: c.rank, createdAt: serverTimestamp() });
+                return { ok: true, rank: c.rank };
+            });
+        }
+
+        const admModal = document.getElementById('admin-modal');
+        const admRoot = document.getElementById('adm-root');
+        const admUserBox = document.getElementById('adm-user');
+        const gearBtn = document.getElementById('gear-btn');
+        let admTab = 'explore', admType = 'gamemodes';
+        let flashEl = mk('div', { class: 'adm-msg' });
+
+        function flash(text, ok) {
+            flashEl.className = 'adm-msg ' + (ok ? 'ok' : 'err');
+            flashEl.textContent = text || '';
+        }
+        function updateGear() { gearBtn.classList.toggle('on', isAdmin(adminUser)); }
+
+        gearBtn.addEventListener('click', () => { renderAdmin(); if (!admModal.open) admModal.showModal(); });
+        document.getElementById('adm-close').addEventListener('click', () => admModal.close());
+        admModal.addEventListener('click', e => { if (e.target === admModal) admModal.close(); });
+
+        window.addEventListener('fb-ready', () => {
+            FB.a.onAuthStateChanged(FB.auth, u => { adminUser = u; updateGear(); if (admModal.open) renderAdmin(); });
+            loadRemoteExplore();
+            if (admModal.open) renderAdmin();
+        }, { once: true });
+        window.addEventListener('fb-error', () => { if (admModal.open) renderAdmin(); });
+
+        function renderAdmin() {
+            admUserBox.replaceChildren();
+            if (!fbConfigured) { admRoot.replaceChildren(setupView()); return; }
+            if (window.FB_ERROR) { admRoot.replaceChildren(centerBox('Verbindung fehlgeschlagen', 'Firebase konnte nicht geladen werden. Prüfe die Konfiguration und die Browser-Konsole.')); return; }
+            if (!window.FB) { admRoot.replaceChildren(centerBox('Verbinde …', 'Die Verbindung zu Google wird aufgebaut.')); return; }
+            if (!adminUser) { admRoot.replaceChildren(loginView()); return; }
+            if (!isAdmin(adminUser)) { admRoot.replaceChildren(denyView()); return; }
+            admUserBox.append(mk('span', { text: adminUser.email }), mk('button', { class: 'adm-btn', text: 'Abmelden', onclick: () => FB.a.signOut(FB.auth) }));
+            panelView();
+        }
+
+        function centerBox(title, text, ...extra) {
+            return mk('div', { class: 'adm-body' }, mk('div', { class: 'adm-center' }, mk('h4', { text: title }), mk('p', { text }), ...extra));
+        }
+
+        function setupView() {
+            return mk('div', { class: 'adm-body' }, mk('div', { class: 'adm-center' },
+                mk('h4', { text: 'Google-Server einrichten' }),
+                mk('p', { text: 'Das Admin-Panel braucht ein kostenloses Firebase-Projekt (Google). Einmalig einrichten:' }),
+                mk('ol', {},
+                    mk('li', { text: 'console.firebase.google.com → Projekt erstellen → Web-App (</>) hinzufügen' }),
+                    mk('li', { text: 'Authentication → Anmeldemethode → Google aktivieren' }),
+                    mk('li', { text: 'Authentication → Einstellungen → Autorisierte Domains: deine GitHub-Pages-Domain eintragen' }),
+                    mk('li', { text: 'Firestore Database erstellen und den Inhalt von firestore.rules unter „Regeln“ einfügen (vorher deine E-Mail eintragen)' }),
+                    mk('li', { text: 'Die Config in index.html bei MEJT_CONFIG eintragen (firebase + adminEmails)' }))));
+        }
+
+        function loginView() {
+            const msg = mk('div', { class: 'adm-msg err' });
+            return centerBox('Admin-Login', 'Melde dich mit dem Google-Konto an, das als Admin hinterlegt ist.',
+                mk('button', {
+                    class: 'btn btn-primary', text: 'Mit Google anmelden',
+                    onclick: async () => {
+                        try { await FB.a.signInWithPopup(FB.auth, new FB.a.GoogleAuthProvider()); }
+                        catch (err) { if (err && err.code !== 'auth/popup-closed-by-user') msg.textContent = 'Anmeldung fehlgeschlagen: ' + (err.code || err.message); }
+                    }
+                }), msg);
+        }
+
+        function denyView() {
+            return centerBox('Kein Zugriff', 'Das Konto ' + adminUser.email + ' ist nicht als Admin freigeschaltet.',
+                mk('button', { class: 'adm-btn', text: 'Abmelden', onclick: () => FB.a.signOut(FB.auth) }));
+        }
+
+        function panelView() {
+            const tabs = mk('div', { class: 'adm-tabs' });
+            [['explore', 'Explore'], ['coupons', 'Gutscheine'], ['redemptions', 'Einlösungen']].forEach(([k, label]) =>
+                tabs.append(mk('button', { class: 'adm-tab' + (admTab === k ? ' active' : ''), text: label, onclick: () => { admTab = k; flash(''); renderAdmin(); } })));
+            const body = mk('div', { class: 'adm-body' });
+            flashEl = mk('div', { class: 'adm-msg', style: 'padding:8px 20px 0' });
+            admRoot.replaceChildren(tabs, flashEl, body);
+            ({ explore: tabExplore, coupons: tabCoupons, redemptions: tabRedemptions })[admTab](body)
+                .catch(err => { console.error(err); flash('Fehler: ' + (err.code || err.message), false); });
+        }
+
+        async function guarded(btn, fn) {
+            if (btn) btn.disabled = true;
+            try { await fn(); }
+            catch (err) { console.error(err); flash('Fehler: ' + (err.code || err.message), false); }
+            finally { if (btn) btn.disabled = false; }
+        }
+
+        async function tabExplore(body) {
+            body.replaceChildren(mk('p', { class: 'adm-note', text: 'Lade …' }));
+            const { collection, getDocs, doc, deleteDoc, writeBatch } = FB.fs;
+            const snap = await getDocs(collection(FB.db, 'explore'));
+            const all = [];
+            snap.forEach(d => all.push(Object.assign({ id: d.id }, d.data())));
+            const list = all.filter(x => x.type === admType).sort((a, b) => (a.order || 0) - (b.order || 0));
+
+            const bar = mk('div', { class: 'adm-bar' },
+                [['gamemodes', 'Spielmodi'], ['worlds', 'Welten']].map(([k, l]) =>
+                    mk('button', { class: 'adm-btn' + (admType === k ? ' primary' : ''), text: l, onclick: () => { admType = k; tabExplore(body); } })),
+                mk('span', { class: 'spacer' }),
+                !all.length ? mk('button', { class: 'adm-btn', text: 'Beispiele importieren', onclick: e => guarded(e.target, async () => {
+                    const batch = writeBatch(FB.db);
+                    ['gamemodes', 'worlds'].forEach(type => (DEFAULT_EXPLORE[type] || []).forEach((it, i) =>
+                        batch.set(doc(collection(FB.db, 'explore')), Object.assign({}, it, { type, order: (i + 1) * 10 }))));
+                    await batch.commit(); await loadRemoteExplore(); flash('Beispiele importiert.', true); tabExplore(body);
+                }) }) : null,
+                mk('button', { class: 'adm-btn primary', text: '+ Neu', onclick: () => editExplore(body, null, list) }));
+
+            const rows = list.length ? list.map((item, i) => {
+                const thumb = mk('img', { class: 'adm-thumb', alt: '' });
+                setImg(thumb, (item.images || [])[0], t(item.title));
+                const move = dir => guarded(null, async () => {
+                    const j = i + dir; if (j < 0 || j >= list.length) return;
+                    const arr = list.slice(); [arr[i], arr[j]] = [arr[j], arr[i]];
+                    const batch = writeBatch(FB.db);
+                    arr.forEach((x, n) => batch.update(doc(FB.db, 'explore', x.id), { order: (n + 1) * 10 }));
+                    await batch.commit(); await loadRemoteExplore(); tabExplore(body);
+                });
+                return mk('div', { class: 'adm-row' }, thumb,
+                    mk('div', { class: 'grow' }, mk('b', { text: (item.title && (item.title.de || item.title.en)) || '(ohne Titel)' }),
+                        mk('small', { text: (item.tagline && (item.tagline.de || item.tagline.en)) || '' })),
+                    mk('button', { class: 'adm-btn', text: '↑', title: 'Nach oben', onclick: () => move(-1) }),
+                    mk('button', { class: 'adm-btn', text: '↓', title: 'Nach unten', onclick: () => move(1) }),
+                    mk('button', { class: 'adm-btn', text: 'Bearbeiten', onclick: () => editExplore(body, item, list) }),
+                    mk('button', { class: 'adm-btn danger', text: 'Löschen', onclick: e => { if (!confirm('„' + ((item.title && (item.title.de || item.title.en)) || 'Eintrag') + '“ wirklich löschen?')) return;
+                        guarded(e.target, async () => { await deleteDoc(doc(FB.db, 'explore', item.id)); await loadRemoteExplore(); flash('Gelöscht.', true); tabExplore(body); }); } }));
+            }) : [mk('p', { class: 'adm-note', text: all.length ? 'Hier ist noch nichts eingetragen.' : 'Noch keine Einträge in Firestore – die Seite zeigt gerade die Beispiele aus dem Code. Mit „Beispiele importieren“ übernimmst du sie zum Bearbeiten, oder lege mit „+ Neu“ etwas an.' })];
+            body.replaceChildren(bar, ...rows);
+        }
+
+        function fileToDataURL(file, maxW = 1100, q = 0.78) {
+            return new Promise((resolve, reject) => {
+                const img = new Image(); const url = URL.createObjectURL(file);
+                img.onload = () => {
+                    const s = Math.min(1, maxW / img.width);
+                    const cv = document.createElement('canvas');
+                    cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+                    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+                    URL.revokeObjectURL(url);
+                    resolve(cv.toDataURL('image/jpeg', q));
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Bild konnte nicht gelesen werden')); };
+                img.src = url;
+            });
+        }
+
+        function editExplore(body, item, list) {
+            const { collection, doc, setDoc, serverTimestamp } = FB.fs;
+            let imgs = item && item.images ? item.images.slice() : [];
+            const v = (o, k) => (o && o[k]) || '';
+            const input = (value, ph) => mk('input', { class: 'form-control', type: 'text', value: value || '', placeholder: ph || '' });
+            const area = (value) => mk('textarea', { class: 'form-control', text: value || '' });
+            const field = (label, el) => mk('div', { class: 'adm-field' }, mk('label', { text: label }), el);
+
+            const type = mk('select', { class: 'form-control' }, mk('option', { value: 'gamemodes', text: 'Spielmodus' }), mk('option', { value: 'worlds', text: 'Welt' }));
+            type.value = item ? item.type : admType;
+            const tEn = input(v(item && item.title, 'en')), tDe = input(v(item && item.title, 'de'));
+            const lEn = input(v(item && item.tagline, 'en')), lDe = input(v(item && item.tagline, 'de'));
+            const dEn = area(v(item && item.description, 'en')), dDe = area(v(item && item.description, 'de'));
+            const tags = input(item && item.tags ? item.tags.join(', ') : '', 'z. B. PvP, Teams');
+            const vids = mk('textarea', { class: 'form-control', placeholder: 'Eine URL pro Zeile: MP4-Pfad (z. B. assets/videos/bedwars.mp4) oder YouTube-Link', text: item && item.videos ? item.videos.join('\n') : '' });
+
+            const imgBox = mk('div', { class: 'adm-imgs' });
+            function drawImgs() {
+                imgBox.replaceChildren(...imgs.map((src, i) => {
+                    const im = mk('img', { alt: '' }); setImg(im, src, 'Bild');
+                    return mk('div', { class: 'adm-img', title: i === 0 ? 'Titelbild' : '' }, im,
+                        mk('button', { type: 'button', text: '✕', title: 'Entfernen', onclick: () => { imgs.splice(i, 1); drawImgs(); } }),
+                        i > 0 ? mk('button', { type: 'button', text: '★', title: 'Als Titelbild', style: 'right:30px', onclick: () => { imgs.unshift(imgs.splice(i, 1)[0]); drawImgs(); } }) : null);
+                }));
+                if (!imgs.length) imgBox.append(mk('span', { class: 'adm-note', text: 'Noch keine Bilder.' }));
+            }
+            drawImgs();
+            const fileIn = mk('input', { type: 'file', accept: 'image/*', multiple: true, style: 'display:none', onchange: async e => {
+                for (const f of e.target.files) { try { imgs.push(await fileToDataURL(f)); } catch (err) { flash(err.message, false); } }
+                e.target.value = ''; drawImgs();
+            } });
+            const urlIn = input('', 'oder Bildpfad / URL, z. B. assets/explore/bedwars1.jpg');
+
+            const save = mk('button', { class: 'adm-btn primary', text: 'Speichern', onclick: e => guarded(e.target, async () => {
+                if (!tEn.value.trim() && !tDe.value.trim()) { flash('Bitte mindestens einen Titel angeben.', false); return; }
+                if (JSON.stringify(imgs).length > 900000) { flash('Die Bilder sind zusammen zu groß (max. ca. 900 KB). Entferne Bilder oder nutze Bildpfade/URLs.', false); return; }
+                const maxOrder = list.reduce((m, x) => Math.max(m, x.order || 0), 0);
+                const data = {
+                    type: type.value,
+                    order: item ? (item.order || 0) : maxOrder + 10,
+                    title: { en: tEn.value.trim(), de: tDe.value.trim() },
+                    tagline: { en: lEn.value.trim(), de: lDe.value.trim() },
+                    description: { en: dEn.value.trim(), de: dDe.value.trim() },
+                    tags: tags.value.split(',').map(s => s.trim()).filter(Boolean),
+                    images: imgs,
+                    videos: vids.value.split('\n').map(s => s.trim()).filter(Boolean),
+                    updatedAt: serverTimestamp()
+                };
+                await setDoc(item ? doc(FB.db, 'explore', item.id) : doc(collection(FB.db, 'explore')), data);
+                admType = data.type;
+                await loadRemoteExplore();
+                flash('Gespeichert.', true);
+                tabExplore(body);
+            }) });
+
+            body.replaceChildren(
+                mk('h4', { text: item ? 'Eintrag bearbeiten' : 'Neuer Eintrag', style: "font-family:var(--font-display);margin-bottom:14px" }),
+                field('Typ', type),
+                mk('div', { class: 'adm-grid' }, field('Titel (EN)', tEn), field('Titel (DE)', tDe), field('Kurztext (EN)', lEn), field('Kurztext (DE)', lDe),
+                    field('Beschreibung (EN)', dEn), field('Beschreibung (DE)', dDe)),
+                field('Tags (mit Komma trennen)', tags),
+                mk('div', { class: 'adm-field' }, mk('label', { text: 'Bilder (erstes = Titelbild, ★ setzt das Titelbild)' }), imgBox,
+                    mk('div', { class: 'adm-bar' }, mk('button', { type: 'button', class: 'adm-btn', text: 'Bilder hochladen', onclick: () => fileIn.click() }), fileIn,
+                        urlIn, mk('button', { type: 'button', class: 'adm-btn', text: 'Hinzufügen', onclick: () => { if (urlIn.value.trim()) { imgs.push(urlIn.value.trim()); urlIn.value = ''; drawImgs(); } } }))),
+                mk('p', { class: 'adm-note', text: 'Hochgeladene Bilder werden automatisch verkleinert und direkt in der Datenbank gespeichert (kostenlos, aber begrenzt). Für viele/große Bilder lieber Dateien ins Repo legen und den Pfad angeben.' }),
+                field('Videos (eine URL pro Zeile)', vids),
+                mk('p', { class: 'adm-note', text: 'Videos können nicht direkt hochgeladen werden: MP4-Datei ins Repo legen (z. B. assets/videos/) und den Pfad eintragen, oder einen YouTube-Link verwenden.' }),
+                mk('div', { class: 'adm-bar' }, save, mk('button', { class: 'adm-btn', text: 'Abbrechen', onclick: () => tabExplore(body) })));
+        }
+
+        async function tabCoupons(body) {
+            body.replaceChildren(mk('p', { class: 'adm-note', text: 'Lade …' }));
+            const { collection, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, serverTimestamp } = FB.fs;
+            const snap = await getDocs(collection(FB.db, 'coupons'));
+            const rows = []; snap.forEach(d => rows.push(Object.assign({ code: d.id }, d.data())));
+            rows.sort((a, b) => a.code.localeCompare(b.code));
+
+            const code = mk('input', { class: 'form-control', type: 'text', placeholder: 'CODE (A–Z, 0–9, -)', style: 'text-transform:uppercase;max-width:260px' });
+            const rank = mk('select', { class: 'form-control', style: 'max-width:110px' }, mk('option', { value: 'VIP', text: 'VIP' }), mk('option', { value: 'MVP', text: 'MVP' }));
+            const max = mk('input', { class: 'form-control', type: 'number', min: '0', value: '1', style: 'max-width:110px', title: '0 = unbegrenzt' });
+            const gen = () => { const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; const r = crypto.getRandomValues(new Uint32Array(6)); r.forEach(n => s += abc[n % abc.length]); code.value = 'MEJT-' + rank.value + '-' + s; };
+
+            const form = mk('div', { class: 'adm-bar' }, code, rank, max,
+                mk('button', { class: 'adm-btn', text: 'Zufallscode', onclick: gen }),
+                mk('button', { class: 'adm-btn primary', text: 'Anlegen', onclick: e => guarded(e.target, async () => {
+                    const c = code.value.trim().toUpperCase();
+                    if (!/^[A-Z0-9_-]{3,64}$/.test(c)) { flash('Code: 3–64 Zeichen, nur A–Z, 0–9, - und _.', false); return; }
+                    if ((await getDoc(doc(FB.db, 'coupons', c))).exists()) { flash('Diesen Code gibt es schon.', false); return; }
+                    await setDoc(doc(FB.db, 'coupons', c), { rank: rank.value, maxUses: Math.max(0, parseInt(max.value, 10) || 0), uses: 0, active: true, createdAt: serverTimestamp() });
+                    flash('Code ' + c + ' angelegt.', true); tabCoupons(body);
+                }) }));
+
+            const list = rows.map(c => mk('div', { class: 'adm-row' },
+                mk('div', { class: 'grow' }, mk('b', { text: c.code }), mk('small', { text: (c.uses || 0) + ' / ' + (c.maxUses > 0 ? c.maxUses : '∞') + ' eingelöst' })),
+                mk('span', { class: 'adm-pill ' + c.rank, text: c.rank }),
+                mk('button', { class: 'adm-btn', text: c.active === false ? 'Inaktiv' : 'Aktiv', onclick: e => guarded(e.target, async () => { await updateDoc(doc(FB.db, 'coupons', c.code), { active: c.active === false }); tabCoupons(body); }) }),
+                mk('button', { class: 'adm-btn danger', text: 'Löschen', onclick: e => { if (!confirm('Code ' + c.code + ' löschen?')) return; guarded(e.target, async () => { await deleteDoc(doc(FB.db, 'coupons', c.code)); tabCoupons(body); }); } })));
+
+            body.replaceChildren(
+                mk('p', { class: 'adm-note', text: 'Max. Einlösungen: 0 = unbegrenzt. Sobald Firebase aktiv ist, gelten nur noch diese Codes – die alten Codes im Quelltext werden ignoriert.' }),
+                form, ...(list.length ? list : [mk('p', { class: 'adm-note', text: 'Noch keine Gutscheine angelegt.' })]));
+        }
+
+        async function tabRedemptions(body) {
+            body.replaceChildren(mk('p', { class: 'adm-note', text: 'Lade …' }));
+            const { collection, getDocs, query, orderBy, limit, doc, deleteDoc } = FB.fs;
+            const snap = await getDocs(query(collection(FB.db, 'redemptions'), orderBy('createdAt', 'desc'), limit(100)));
+            const rows = []; snap.forEach(d => rows.push(Object.assign({ id: d.id }, d.data())));
+            const list = rows.map(r => mk('div', { class: 'adm-row' },
+                mk('div', { class: 'grow' }, mk('b', { text: r.username }),
+                    mk('small', { text: r.code + ' · ' + (r.createdAt && r.createdAt.toDate ? r.createdAt.toDate().toLocaleString('de-DE') : '…') })),
+                mk('span', { class: 'adm-pill ' + r.rank, text: r.rank }),
+                mk('button', { class: 'adm-btn danger', text: 'Erledigt / löschen', onclick: e => guarded(e.target, async () => { await deleteDoc(doc(FB.db, 'redemptions', r.id)); tabRedemptions(body); }) })));
+            body.replaceChildren(
+                mk('p', { class: 'adm-note', text: 'Die letzten 100 Einlösungen. Vergib den Rang im Spiel und lösche den Eintrag danach.' }),
+                ...(list.length ? list : [mk('p', { class: 'adm-note', text: 'Noch keine Einlösungen.' })]));
+        }
+
+        /* ======================= 11. IMPRESSUM / AGB / DATENSCHUTZ ======================= */
+        const LEGAL_DATA = {
+            name:    'Vor- und Nachname',
+            street:  'Straße Hausnummer',
+            city:    'PLZ Ort',
+            country: 'Deutschland',
+            email:   'kontakt@example.de',
+            updated: '04.11.2026'
+        };
+        const LEGAL_DEFAULTS = Object.assign({}, LEGAL_DATA);
+        const ph = s => '<span class="ph">[' + s + ']</span>';
+        const F = k => LEGAL_DATA[k] === LEGAL_DEFAULTS[k] ? ph(LEGAL_DATA[k]) : LEGAL_DATA[k];
+        const ADDR = `${F('name')}<br>${F('street')}<br>${F('city')}<br>${F('country')}`;
+        const MAIL = `<a href="mailto:${LEGAL_DATA.email}">${F('email')}</a>`;
+        const RULES_URL = 'https://sites.google.com/view/mejt-minecraftserver/agbs';
+
+        const LEGAL = {
+            impressum: {
+                label: { en: 'Legal Notice', de: 'Impressum' },
+                de: `
+<h2>Impressum</h2>
+<p class="meta">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+<h3>Anbieter</h3>
+<p>${ADDR}</p>
+<h3>Kontakt</h3>
+<p>E-Mail: ${MAIL}<br>Discord: <a href="https://discord.com/invite/8ZeQGhSGq6" target="_blank" rel="noopener">MEJT Discord-Server</a></p>
+<h3>Verantwortlich für den Inhalt (§ 18 Abs. 2 MStV)</h3>
+<p>${F('name')}, Anschrift wie oben</p>
+<h3>Hinweis zu Minecraft</h3>
+<p>MEJT ist ein inoffizielles, von Fans betriebenes Angebot. Es ist weder von Mojang Studios oder Microsoft genehmigt noch mit diesen verbunden. „Minecraft“ ist eine Marke von Mojang Studios / Microsoft.</p>
+<h3>Verbraucherstreitbeilegung</h3>
+<p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. ${ph('bitte prüfen / anpassen')}</p>
+<h3>Haftung für Inhalte und Links</h3>
+<p>Als Diensteanbieter sind wir für eigene Inhalte nach den allgemeinen Gesetzen verantwortlich. Für Inhalte externer Seiten, auf die wir verlinken, sind ausschließlich deren Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir entsprechende Inhalte bzw. Links umgehend.</p>
+<h3>Urheberrecht</h3>
+<p>Die von uns erstellten Inhalte und Werke auf dieser Seite unterliegen dem deutschen Urheberrecht. Beiträge Dritter sind als solche gekennzeichnet. Eine Vervielfältigung oder Verwertung außerhalb der Grenzen des Urheberrechts bedarf der Zustimmung der jeweiligen Rechteinhaber.</p>`,
+                en: `
+<h2>Legal Notice</h2>
+<p class="meta">Information pursuant to § 5 German Digital Services Act (DDG)</p>
+<h3>Provider</h3>
+<p>${ADDR}</p>
+<h3>Contact</h3>
+<p>Email: ${MAIL}<br>Discord: <a href="https://discord.com/invite/8ZeQGhSGq6" target="_blank" rel="noopener">MEJT Discord server</a></p>
+<h3>Responsible for content (§ 18 (2) MStV)</h3>
+<p>${F('name')}, address as above</p>
+<h3>Note on Minecraft</h3>
+<p>MEJT is an unofficial, fan-run service. It is neither approved by nor associated with Mojang Studios or Microsoft. “Minecraft” is a trademark of Mojang Studios / Microsoft.</p>
+<h3>Consumer dispute resolution</h3>
+<p>We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board. ${ph('please review / adjust')}</p>
+<h3>Liability for content and links</h3>
+<p>We are responsible for our own content under general law. The operators of linked external sites are solely responsible for their content. If we become aware of legal violations, we will remove the content or links without delay.</p>
+<h3>Copyright</h3>
+<p>Content and works created by us on this site are subject to German copyright law. Third-party contributions are marked as such. Any use beyond the limits of copyright law requires the consent of the respective rights holder.</p>`
+            },
+
+            agb: {
+                label: { en: 'Terms (AGB)', de: 'AGB' },
+                de: `
+<h2>Allgemeine Geschäfts- und Nutzungsbedingungen (AGB)</h2>
+<p class="meta">Stand: ${F('updated')}</p>
+<h3>§ 1 Geltungsbereich und Anbieter</h3>
+<p>Diese Bedingungen gelten für die Nutzung des Minecraft-Servers „MEJT“ (mejt.bunix.de), dieser Website und der damit verbundenen Community-Angebote. Anbieter ist ${F('name')}, ${F('street')}, ${F('city')} („wir“). MEJT ist ein inoffizielles Fan-Angebot und nicht mit Mojang Studios oder Microsoft verbunden.</p>
+<h3>§ 2 Teilnahme und Whitelist</h3>
+<p>Die Teilnahme am Server setzt eine Aufnahme in die Whitelist über Discord oder Signal voraus. Auf Aufnahme besteht kein Rechtsanspruch. Die Nutzung ist kostenlos, soweit nichts anderes angegeben ist. Minderjährige benötigen die Zustimmung ihrer Erziehungsberechtigten. ${ph('Mindestalter festlegen, z. B. 13 Jahre')}</p>
+<h3>§ 3 Regeln und Verhalten</h3>
+<p>Es gelten die <a href="${RULES_URL}" target="_blank" rel="noopener">Serverregeln</a>. Bei Verstößen können wir Verwarnungen aussprechen, Spieler zeitweise oder dauerhaft sperren und aus der Whitelist entfernen. Cheating, Belästigung, Hassrede, das Ausnutzen von Bugs und rechtswidrige Inhalte sind untersagt.</p>
+<h3>§ 4 Ränge (VIP / MVP) und Gutscheincodes</h3>
+<ul>
+<li>Ränge schalten ausschließlich kosmetische bzw. komfortbezogene Vorteile auf dem Server frei. Es besteht kein Anspruch auf bestimmte Inhalte oder deren dauerhafte Verfügbarkeit; wir dürfen Vorteile angemessen anpassen.</li>
+<li>Gutscheincodes können nur über das Formular auf dieser Website bzw. im Spiel eingelöst werden, sind nur im angegebenen Umfang (z. B. einmalig) gültig, nicht übertragbar, haben keinen Barwert und werden nicht ausgezahlt.</li>
+<li>Bei Missbrauch (z. B. Weitergabe, automatisiertes Raten von Codes) können Codes und Ränge entzogen werden.</li>
+<li>${ph('Falls Ränge gegen Entgelt angeboten werden: Preise, Zahlungsabwicklung und Widerrufsbelehrung für digitale Inhalte ergänzen')}</li>
+</ul>
+<h3>§ 5 Verfügbarkeit</h3>
+<p>Wir bemühen uns um einen möglichst unterbrechungsfreien Betrieb, schulden aber keine ständige Verfügbarkeit. Wartungen, Updates, technische Störungen und Rücksetzungen (Rollbacks) sind möglich. Ein Anspruch auf Wiederherstellung von Spielständen, Items oder Fortschritt besteht nicht.</p>
+<h3>§ 6 Haftung</h3>
+<p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten ist die Haftung auf den vorhersehbaren, typischen Schaden begrenzt. Im Übrigen ist die Haftung ausgeschlossen.</p>
+<h3>§ 7 Änderungen</h3>
+<p>Wir können diese Bedingungen mit Wirkung für die Zukunft ändern, wenn dies sachlich gerechtfertigt ist. Änderungen werden auf dieser Seite und/oder auf Discord bekanntgegeben.</p>
+<h3>§ 8 Schlussbestimmungen</h3>
+<p>Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts; zwingende Verbraucherschutzvorschriften des Aufenthaltsstaates bleiben unberührt. Sollten einzelne Bestimmungen unwirksam sein, bleibt die Wirksamkeit der übrigen unberührt.</p>`,
+                en: `
+<h2>Terms and Conditions (AGB)</h2>
+<p class="meta">Last updated: ${F('updated')}</p>
+<h3>§ 1 Scope and provider</h3>
+<p>These terms apply to the use of the Minecraft server “MEJT” (mejt.bunix.de), this website and related community services. The provider is ${F('name')}, ${F('street')}, ${F('city')} (“we”). MEJT is an unofficial fan service and not associated with Mojang Studios or Microsoft.</p>
+<h3>§ 2 Participation and whitelist</h3>
+<p>Playing on the server requires being added to the whitelist via Discord or Signal. There is no legal entitlement to be whitelisted. Use is free of charge unless stated otherwise. Minors need their guardians' consent. ${ph('set a minimum age, e.g. 13')}</p>
+<h3>§ 3 Rules and conduct</h3>
+<p>The <a href="${RULES_URL}" target="_blank" rel="noopener">server rules</a> apply. In case of violations we may issue warnings, temporarily or permanently ban players and remove them from the whitelist. Cheating, harassment, hate speech, bug abuse and unlawful content are prohibited.</p>
+<h3>§ 4 Ranks (VIP / MVP) and voucher codes</h3>
+<ul>
+<li>Ranks only unlock cosmetic or convenience benefits on the server. There is no entitlement to specific content or its permanent availability; we may reasonably adjust benefits.</li>
+<li>Voucher codes can only be redeemed through the form on this website or in-game, are valid only to the stated extent (e.g. single use), are non-transferable, have no cash value and are not paid out.</li>
+<li>In case of abuse (e.g. sharing, automated guessing of codes) codes and ranks may be revoked.</li>
+<li>${ph('If ranks are sold for money: add prices, payment handling and withdrawal information for digital content')}</li>
+</ul>
+<h3>§ 5 Availability</h3>
+<p>We aim for uninterrupted operation but do not owe permanent availability. Maintenance, updates, technical faults and rollbacks are possible. There is no entitlement to restoration of worlds, items or progress.</p>
+<h3>§ 6 Liability</h3>
+<p>We are fully liable for intent and gross negligence, for injury to life, body or health, and under the Product Liability Act. For slightly negligent breach of essential contractual obligations, liability is limited to foreseeable, typical damage. Otherwise liability is excluded.</p>
+<h3>§ 7 Changes</h3>
+<p>We may amend these terms with effect for the future where objectively justified. Changes will be announced on this page and/or on Discord.</p>
+<h3>§ 8 Final provisions</h3>
+<p>German law applies, excluding the UN Convention on Contracts for the International Sale of Goods; mandatory consumer protection rules of your country of residence remain unaffected. If any provision is invalid, the remaining provisions stay valid.</p>`
+            },
+
+            datenschutz: {
+                label: { en: 'Privacy', de: 'Datenschutz' },
+                de: `
+<h2>Datenschutzerklärung</h2>
+<p class="meta">Stand: ${F('updated')}</p>
+<h3>1. Verantwortlicher</h3>
+<p>${ADDR}<br>E-Mail: ${MAIL}</p>
+<h3>2. Hosting über GitHub Pages</h3>
+<p>Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, ein Unternehmen der Microsoft-Gruppe). Beim Aufruf werden technisch notwendige Daten, insbesondere deine IP-Adresse sowie Datum, Uhrzeit und aufgerufene Ressource, in Server-Logfiles verarbeitet. Eine Übermittlung in die USA ist möglich; GitHub stützt diese auf den EU-US Data Privacy Framework bzw. Standardvertragsklauseln. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und effizienter Betrieb der Website).</p>
+<h3>3. Schriftarten (Google Fonts)</h3>
+<p>Zur Darstellung nutzt diese Seite die Schriftarten „Shippori Mincho“ und „Outfit“, die beim Aufruf von Servern der Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) geladen werden. Dabei wird deine IP-Adresse an Google übermittelt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. ${ph('entfällt, sobald die Schriften lokal eingebunden sind')}</p>
+<h3>4. Lokale Speicherung im Browser</h3>
+<p>Wir speichern deine gewählte Sprache („mejt_lang“) im lokalen Speicher deines Browsers. Das ist technisch erforderlich, um deine Einstellung zu merken (§ 25 Abs. 2 Nr. 2 TDDDG), enthält keine personenbezogenen Daten und wird nicht an uns übermittelt. Wir setzen keine Tracking- oder Werbe-Cookies ein und nutzen keine Analyse-Tools.</p>
+<h3>5. Einlösen von Gutscheincodes</h3>
+<p>Wenn du einen Code einlöst, verarbeiten wir deinen eingegebenen Minecraft-Namen, den Code, den freigeschalteten Rang und den Zeitpunkt, um dir den Rang zuzuweisen und Missbrauch zu verhindern. Die Daten werden in einer Datenbank von Google (Firebase / Cloud Firestore, Google Ireland Limited bzw. Google LLC, USA) gespeichert ${ph('Region der Datenbank eintragen, z. B. eur3 (EU)')}. Zusätzlich kann unser Team per Discord-Benachrichtigung (Discord Inc., USA) informiert werden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. f DSGVO. Wir löschen Einlösungen, sobald der Rang vergeben wurde, spätestens nach ${ph('z. B. 90 Tagen')}.</p>
+<h3>6. Admin-Login (nur Team)</h3>
+<p>Für Teammitglieder gibt es einen Login über Google (Firebase Authentication). Dabei werden Kontodaten wie E-Mail-Adresse verarbeitet. Besucher der Website können und müssen sich nicht anmelden.</p>
+<h3>7. Videos</h3>
+<p>Videos, die direkt von dieser Website ausgeliefert werden, laden ohne Verbindung zu Dritten. Eingebettete YouTube-Videos werden erst nach deinem Klick auf das Vorschaufeld geladen (Einbindung im erweiterten Datenschutzmodus über youtube-nocookie.com). Erst dann werden Daten, z. B. deine IP-Adresse, an YouTube (Google Ireland Limited bzw. Google LLC) übermittelt. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).</p>
+<h3>8. Externe Links</h3>
+<p>Beim Klick auf Links zu Discord, Signal oder Google Sites gelten die Datenschutzerklärungen der jeweiligen Anbieter; mit dem Klick werden Daten (z. B. deine IP-Adresse) an diese übermittelt.</p>
+<h3>9. Minecraft-Server</h3>
+<p>${ph('Bitte ergänzen: Beim Spielen auf dem Server verarbeitest du bzw. der Server z. B. Minecraft-Name, UUID, IP-Adresse, Spielstände sowie Chat- und Befehlsprotokolle. Zweck, Rechtsgrundlage (z. B. Art. 6 Abs. 1 lit. b/f DSGVO) und Speicherdauer angeben.')}</p>
+<h3>10. Deine Rechte</h3>
+<p>Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). Erteilte Einwilligungen kannst du jederzeit widerrufen (Art. 7 Abs. 3). Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), z. B. ${ph('zuständige Landesdatenschutzbehörde')}. Schreibe uns dafür einfach an ${MAIL}.</p>`,
+                en: `
+<h2>Privacy Policy</h2>
+<p class="meta">Last updated: ${F('updated')}</p>
+<h3>1. Controller</h3>
+<p>${ADDR}<br>Email: ${MAIL}</p>
+<h3>2. Hosting via GitHub Pages</h3>
+<p>This website is served via GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, a Microsoft company). When you visit, technically necessary data, in particular your IP address plus date, time and requested resource, is processed in server log files. A transfer to the USA is possible; GitHub relies on the EU-US Data Privacy Framework or standard contractual clauses. Legal basis: Art. 6(1)(f) GDPR (secure and efficient operation of the website).</p>
+<h3>3. Fonts (Google Fonts)</h3>
+<p>This site uses the fonts “Shippori Mincho” and “Outfit”, which are loaded from servers of Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland). Your IP address is transmitted to Google in the process. Legal basis: Art. 6(1)(f) GDPR. ${ph('remove once fonts are hosted locally')}</p>
+<h3>4. Local storage in your browser</h3>
+<p>We store your chosen language (“mejt_lang”) in your browser's local storage. This is technically necessary to remember your setting (§ 25 (2) no. 2 TDDDG), contains no personal data and is not sent to us. We use no tracking or advertising cookies and no analytics tools.</p>
+<h3>5. Redeeming voucher codes</h3>
+<p>When you redeem a code, we process the Minecraft name you entered, the code, the unlocked rank and the time, in order to assign your rank and prevent abuse. The data is stored in a Google database (Firebase / Cloud Firestore, Google Ireland Limited or Google LLC, USA) ${ph('enter database region, e.g. eur3 (EU)')}. Our team may additionally be notified via Discord (Discord Inc., USA). Legal basis: Art. 6(1)(b) or (f) GDPR. We delete redemptions once the rank has been granted, at the latest after ${ph('e.g. 90 days')}.</p>
+<h3>6. Admin login (team only)</h3>
+<p>Team members can sign in via Google (Firebase Authentication), which processes account data such as the email address. Visitors cannot and do not need to sign in.</p>
+<h3>7. Videos</h3>
+<p>Videos served directly from this website load without any connection to third parties. Embedded YouTube videos are only loaded after you click the preview (privacy-enhanced mode via youtube-nocookie.com). Only then is data, e.g. your IP address, transmitted to YouTube (Google Ireland Limited or Google LLC). Legal basis: your consent by clicking (Art. 6(1)(a) GDPR, § 25 (1) TDDDG).</p>
+<h3>8. External links</h3>
+<p>When you click links to Discord, Signal or Google Sites, the privacy policies of those providers apply; data (e.g. your IP address) is transmitted to them when you click.</p>
+<h3>9. Minecraft server</h3>
+<p>${ph('Please add: While playing on the server, data such as Minecraft name, UUID, IP address, game data as well as chat and command logs may be processed. State purpose, legal basis (e.g. Art. 6(1)(b)/(f) GDPR) and retention period.')}</p>
+<h3>10. Your rights</h3>
+<p>You have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21 GDPR). You may withdraw consent at any time (Art. 7(3)). You may also lodge a complaint with a supervisory authority (Art. 77 GDPR), e.g. ${ph('competent state data protection authority')}. Just email us at ${MAIL}.</p>`
+            }
+        };
+
+        const legalModal = document.getElementById('legal-modal');
+        const legalBody = document.getElementById('legal-body');
+        const legalTabs = document.getElementById('legal-tabs');
+        let legalKey = null;
+
+        function renderLegal() {
+            if (!legalKey) return;
+            legalTabs.replaceChildren(...Object.keys(LEGAL).map(k => mk('button', {
+                class: 'adm-tab' + (k === legalKey ? ' active' : ''), text: LEGAL[k].label[currentLang] || LEGAL[k].label.en,
+                onclick: () => openLegal(k)
+            })));
+            legalBody.innerHTML = LEGAL[legalKey][currentLang] || LEGAL[legalKey].de;
+            legalBody.scrollTop = 0;
+        }
+        function openLegal(key) {
+            if (!LEGAL[key]) return;
+            legalKey = key;
+            renderLegal();
+            if (!legalModal.open) legalModal.showModal();
+            try { history.replaceState(null, '', '#' + key); } catch (e) {}
+        }
+        function refreshLegal() { if (legalModal.open) renderLegal(); }
+
+        document.querySelectorAll('[data-legal]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openLegal(a.dataset.legal); }));
+        document.getElementById('legal-close').addEventListener('click', () => legalModal.close());
+        legalModal.addEventListener('click', e => { if (e.target === legalModal) legalModal.close(); });
+        legalModal.addEventListener('close', () => { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} });
+        window.addEventListener('hashchange', () => { const k = location.hash.slice(1); if (LEGAL[k]) openLegal(k); });
+        if (LEGAL[location.hash.slice(1)]) openLegal(location.hash.slice(1));
+
+        document.addEventListener('DOMContentLoaded', () => { updateLanguageUI(); setupStaticReveals(); });
+    </script>
+</body>
+</html>
